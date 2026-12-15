@@ -76,28 +76,28 @@ const HUNGARIAN_CITY_DATA = {
 const DEVICE_GUIDES = {
   android: {
     label: "Android telefon (Samsung, Xiaomi, Motorola)",
-    title: "📱 Útmutató Androidos okostelefonhoz és tablethez",
+    title: "Útmutató Androidos okostelefonhoz és tablethez",
     steps: [
-      "<strong>1. Megnyitás:</strong> Nyissa meg a telefonján a <strong>Chrome</strong> böngészőt (a színes kerek ikont), és írja be felülre: <code>gemini.google.com</code> vagy <code>chatgpt.com</code>. (A <strong>Play Áruházból</strong> az ingyenes <em>ChatGPT</em> vagy <em>Google Gemini</em> alkalmazást is letöltheti).",
-      "<strong>2. Hangalapú diktálás (gépelés helyett!):</strong> Amikor rábök a szövegmezőre és felugrik a telefon billentyűzete, a billentyűzet jobb felső sarkában (vagy a szóköz mellett) lát egy <strong>kis mikrofon 🎙️ ikont</strong>. Érintse meg, mondja el magyarul a kérdését, és a telefon leírja Ön helyett!",
-      "<strong>3. Fénykép küldése (pl. növényről vagy levélről):</strong> A szövegmező bal oldalán lévő <strong>„+” vagy Fényképezőgép 📷</strong> jelre bökve lefotózhat egy elromlott eszközt, egy növény levelét vagy egy hivatalos levelet."
+      "<strong>1. Megnyitás:</strong> Nyissa meg a telefonján a <strong>Chrome</strong> böngészőt, és írja be a címsorba: <code>gemini.google.com</code> vagy <code>chatgpt.com</code>. (A <strong>Play Áruházból</strong> az ingyenes <em>ChatGPT</em> vagy <em>Google Gemini</em> alkalmazást is letöltheti).",
+      "<strong>2. Hangalapú diktálás (gépelés helyett):</strong> Amikor rábök a szövegmezőre és felugrik a telefon billentyűzete, a billentyűzet jobb felső sarkában (vagy a szóköz mellett) lát egy <strong>kis mikrofon ikont</strong>. Érintse meg, mondja el magyarul a kérdését, és a telefon leírja Ön helyett.",
+      "<strong>3. Fénykép küldése (pl. növényről vagy levélről):</strong> A szövegmező bal oldalán lévő <strong>„+” vagy Fényképezőgép</strong> jelre bökve lefotózhat egy elromlott eszközt, egy növény levelét vagy egy hivatalos levelet."
     ]
   },
   iphone: {
     label: "iPhone / iPad",
-    title: "🍏 Útmutató iPhone telefonhoz és iPadhez",
+    title: "Útmutató iPhone telefonhoz és iPadhez",
     steps: [
-      "<strong>1. Megnyitás:</strong> Nyissa meg a <strong>Safari</strong> böngészőt (kék iránytű ikon), és írja be: <code>chatgpt.com</code> vagy <code>gemini.google.com</code>, vagy töltse le az <strong>App Store</strong>-ból a hivatalos <em>ChatGPT</em> alkalmazást.",
-      "<strong>2. Magyar diktálás iPhone-on:</strong> Amikor megjelenik a billentyűzet, a jobb alsó sarokban található <strong>mikrofon 🎙️ ikonra</strong> bökve azonnal diktálhat magyarul, így nem kell az apró betűket keresgélni.",
-      "<strong>3. Fotó csatolása:</strong> A szövegmező melletti <strong>„+”</strong> gombra bökve válassza a <em>Fénykép készítése</em> lehetőséget, és kérdezze meg az AI-t a lefotózott tárgyról vagy szövegről!"
+      "<strong>1. Megnyitás:</strong> Nyissa meg a <strong>Safari</strong> böngészőt, és írja be: <code>chatgpt.com</code> vagy <code>gemini.google.com</code>, vagy töltse le az <strong>App Store</strong>-ból a hivatalos <em>ChatGPT</em> alkalmazást.",
+      "<strong>2. Magyar diktálás iPhone-on:</strong> Amikor megjelenik a billentyűzet, a jobb alsó sarokban található <strong>mikrofon ikonra</strong> bökve azonnal diktálhat magyarul, így nem kell az apró betűket keresgélni.",
+      "<strong>3. Fotó csatolása:</strong> A szövegmező melletti <strong>„+”</strong> gombra bökve válassza a <em>Fénykép készítése</em> lehetőséget, és kérdezze meg az AI-t a lefotózott tárgyról vagy szövegről."
     ]
   },
   windows: {
     label: "Windows számítógép / laptop",
-    title: "💻 Útmutató asztali számítógéphez és laptophoz (Windows)",
+    title: "Útmutató asztali számítógéphez és laptophoz (Windows)",
     steps: [
       "<strong>1. Megnyitás:</strong> Indítsa el a szokásos böngészőjét (Google Chrome vagy Microsoft Edge), és írja be a címsorba: <code>gemini.google.com</code> vagy <code>chatgpt.com</code>.",
-      "<strong>2. Betűk nagyítása a számítógépen:</strong> Ha bármelyik weboldalon túl kicsik a betűk, tartsa lenyomva a billentyűzeten a bal alsó <strong>Ctrl</strong> gombot, és nyomja meg többször a <strong>+ (plusz)</strong> gombot!",
+      "<strong>2. Betűk nagyítása a számítógépen:</strong> Ha bármelyik weboldalon túl kicsik a betűk, tartsa lenyomva a billentyűzeten a bal alsó <strong>Ctrl</strong> gombot, és nyomja meg többször a <strong>+ (plusz)</strong> gombot.",
       "<strong>3. Szöveg bemásolása (pl. EESZT leletből vagy e-mailből):</strong> Jelölje ki a szöveget az egérrel, nyomja meg a <strong>Ctrl + C</strong> billentyűket (másolás), majd az AI szövegmezőjébe kattintva nyomja meg a <strong>Ctrl + V</strong> billentyűket (beillesztés)."
     ]
   }
@@ -123,42 +123,42 @@ const SCAM_CASES = [
   {
     id: 0,
     tabLabel: "1. Magyar Posta / Foxpost SMS",
-    sender: "SMS üzenet • Feladó: +36 20 981 4412",
+    sender: "SMS üzenet · Feladó: +36 20 981 4412",
     message: "„Magyar Posta: A HU-88412 szamu csomagja szallitasa cimhiba miatt megakadt. Kérjük, erősítse meg lakcímét és fizesse be a 640 Ft újraküldési díjat 12 órán belül itt: http://mposta-hu-csomag.top”",
     isScam: true,
-    explanation: "🚨 <strong>Helyes! Ez egy tipikus magyarországi adathalász CSALÁS.</strong><br/>• <strong>1. jel:</strong> Sürgetés („12 órán belül”).<br/>• <strong>2. jel:</strong> Pár száz forintos fizetést kér, de a hamis oldalon a bankkártya-adatait és netbanki belépését akarják ellopni.<br/>• <strong>3. jel:</strong> Hamis webcím (<code>mposta-hu-csomag.top</code> a hivatalos <code>posta.hu</code> helyett)."
+    explanation: "<strong>Ez egy tipikus magyarországi adathalász CSALÁS.</strong><br/>• <strong>1. jel:</strong> Sürgetés („12 órán belül”).<br/>• <strong>2. jel:</strong> Pár száz forintos fizetést kér, de a hamis oldalon a bankkártya-adatait és netbanki belépését akarják ellopni.<br/>• <strong>3. jel:</strong> Hamis webcím (<code>mposta-hu-csomag.top</code> a hivatalos <code>posta.hu</code> helyett)."
   },
   {
     id: 1,
     tabLabel: "2. „Szia Nagyi, új számom van”",
-    sender: "SMS / Viber üzenet • Ismeretlen magyar számról",
+    sender: "SMS / Viber üzenet · Ismeretlen magyar számról",
     message: "„Szia Nagyi! Leejtettem a telefonomat és betört a kijelzője, ez az új számom. Most azonnal ki kell fizetnem egy 185.000 Ft-os számlát, de a netbankom még nem működik az új készüléken. El tudnád utalni erre a számlaszámra? Holnap visszaadom!”",
     isScam: true,
-    explanation: "🚨 <strong>Pontosan! Ez az „unokázós” CSALÁS modern, üzenetes változata.</strong><br/>• <strong>Mit tegyen?</strong> Soha ne utaljon pénzt üzenet alapján! Hívja fel a gyerekét vagy unokáját a <strong>régi, megszokott telefonszámán</strong> ellenőrzésképpen."
+    explanation: "<strong>Ez az „unokázós” CSALÁS modern, üzenetes változata.</strong><br/>• <strong>Mit tegyen?</strong> Soha ne utaljon pénzt üzenet alapján! Hívja fel a gyerekét vagy unokáját a <strong>régi, megszokott telefonszámán</strong> ellenőrzésképpen."
   },
   {
     id: 2,
     tabLabel: "3. Hivatalos EESZT eRecept értesítő",
-    sender: "E-mail • Feladó: EESZT Tájékoztató (ne-valaszolj@eeszt.gov.hu)",
+    sender: "E-mail · Feladó: EESZT Tájékoztató (ne-valaszolj@eeszt.gov.hu)",
     message: "„Tisztelt Felhasználó! Tájékoztatjuk, hogy az Elektronikus Egészségügyi Szolgáltatási Térben (EESZT) új eRecept vagy egészségügyi dokumentum került rögzítésre. A receptet személyi igazolványával és TAJ-kártyájával bármely gyógyszertárban kiválthatja.”",
     isScam: false,
-    explanation: "✅ <strong>Ez egy VALÓDI, biztonságos hivatalos értesítés.</strong><br/>• Nem kér bankkártyaadatot, nem kér pénzt, és nem kéri, hogy gyanús linkre kattintva adja meg a jelszavát – csupán jelzi, hogy az orvos felírta a receptet a felhőbe."
+    explanation: "<strong>Ez egy VALÓDI, biztonságos hivatalos értesítés.</strong><br/>• Nem kér bankkártyaadatot, nem kér pénzt, és nem kéri, hogy gyanús linkre kattintva adja meg a jelszavát – csupán jelzi, hogy az orvos felírta a receptet a felhőbe."
   },
   {
     id: 3,
     tabLabel: "4. MVM / Rezsitámogatás visszatérítés",
-    sender: "E-mail • Feladó: MVM Ügyfélszolgálat (visszaterites@mvm-energiatamogatas.info)",
+    sender: "E-mail · Feladó: MVM Ügyfélszolgálat (visszaterites@mvm-energiatamogatas.info)",
     message: "„Tisztelt Ügyfelünk! Önnek 48.500 Ft túlfizetése keletkezett a földgázszámláján. A visszatérítés jóváírásához kattintson ide, válassza ki a bankját (OTP, MBH, Erste, K&H), és lépjen be netbanki azonosítójával és jelszavával!”",
     isScam: true,
-    explanation: "🚨 <strong>Veszélyes CSALÁS!</strong><br/>• Amikor pénzt utalnak vissza Önnek, ahhoz soha nem kell belépni a netbankba egy e-mailben kapott linken keresztül! Az MVM hivatalos oldala kizárólag az <code>mvmnext.hu</code>."
+    explanation: "<strong>Veszélyes CSALÁS.</strong><br/>• Amikor pénzt utalnak vissza Önnek, ahhoz soha nem kell belépni a netbankba egy e-mailben kapott linken keresztül! Az MVM hivatalos oldala kizárólag az <code>mvmnext.hu</code>."
   },
   {
     id: 4,
     tabLabel: "5. OTP / MBH banki fiókzárolás",
-    sender: "SMS • Feladó: BankInfo",
+    sender: "SMS · Feladó: BankInfo",
     message: "„Az Ön bankkártyáját biztonsági okokból felfüggesztettük. A zárolás azonnali feloldásához erősítse meg adatait: https://netbank-feloldas-hu.com”",
     isScam: true,
-    explanation: "🚨 <strong>100% CSALÁS!</strong><br/>• Egyetlen magyar bank sem küld SMS-ben olyan linket, ahol a netbanki belépési adatait és SMS-kódját kell megadnia a zárolás feloldásához."
+    explanation: "<strong>100% CSALÁS.</strong><br/>• Egyetlen magyar bank sem küld SMS-ben olyan linket, ahol a netbanki belépési adatait és SMS-kódját kell megadnia a zárolás feloldásához."
   }
 ];
 
@@ -245,15 +245,15 @@ async function testLiveAiConnection() {
   saveAiConfig();
   const fb = document.getElementById("ai-test-feedback");
   if (aiConfig.mode === "simulator" || !aiConfig.apiKey) {
-    fb.innerText = "ℹ️ Kérjük, válassza ki a Google Gemini vagy OpenAI módot, és illessze be az API-kulcsot!";
+    fb.innerText = "Kérjük, válassza ki a Google Gemini vagy OpenAI módot, és illessze be az API-kulcsot.";
     return;
   }
-  fb.innerText = "⏳ Kapcsolódás a valódi AI szerverhez...";
+  fb.innerText = "Kapcsolódás a valódi AI szerverhez...";
   try {
     const reply = await callLiveAiProvider("Írj egyetlen rövid, barátságos magyar mondatot: 'Az élő AI-kapcsolat sikeresen működik!'");
-    fb.innerHTML = `✅ Sikeres élő kapcsolat! Válasz: ${escapeHtml(reply)}`;
+    fb.innerHTML = `Sikeres élő kapcsolat. Válasz: ${escapeHtml(reply)}`;
   } catch (err) {
-    fb.innerHTML = `⚠️ Hiba vagy korlátozott hálózati elérés (${escapeHtml(err.message)}). A <strong>„🚀 ChatGPT”</strong> gombokkal kulcs nélkül is azonnal átküldheti bármelyik kérdését!`;
+    fb.innerHTML = `Hiba vagy korlátozott hálózati elérés (${escapeHtml(err.message)}). A <strong>„Megnyitás ChatGPT-ben”</strong> gombokkal kulcs nélkül is azonnal átküldheti bármelyik kérdését.`;
   }
 }
 
@@ -264,10 +264,10 @@ function applyLocalizationToUi() {
   const greetName = userProfile.name || "Kedves Látogató";
 
   document.getElementById("profile-summary-badge").innerText =
-    `📍 ${greetName} • ${info.city} • ${devInfo.label.split(" ")[0]} • ${hasLiveKey ? "⚡ Élő AI aktív" : "🛡️ Szimulátor + 1-kattintásos AI"}`;
+    `${greetName} · ${info.city} · ${devInfo.label.split(" ")[0]} · ${hasLiveKey ? "Élő AI aktív" : "Gyakorló mód"}`;
 
   document.getElementById("welcome-banner-title").innerText =
-    `Jó napot kívánok, ${greetName}! Itt semmit sem tud elrontani vagy véletlenül megrendelni.`;
+    `Jó napot kívánok, ${greetName}! Itt nyugodtan gyakorolhat — semmit sem tud elrontani vagy véletlenül megrendelni.`;
   document.getElementById("welcome-banner-sub").innerHTML =
     `A példák jelenleg <strong>${escapeHtml(info.city)}</strong> környékére és <strong>${escapeHtml(devInfo.label)}</strong> készülékre vannak hangolva.`;
 
@@ -276,26 +276,29 @@ function applyLocalizationToUi() {
   const p3 = `${info.city} lakosaként szeretnék a Kormányablakba időpontot foglalni a 1818-as ingyenes számon. Írd le lépésről lépésre a menetét és a szükséges iratokat!`;
 
   document.getElementById("local-city-cards").innerHTML = `
-    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.75rem;">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
       <div>
-        <h4 style="margin:0 0 0.4rem 0;">🚂 65+ Kirándulás innen: ${escapeHtml(info.city)}</h4>
-        <p style="font-size:0.85rem;margin:0;color:var(--text-muted);">${escapeHtml(info.transport)}. Ajánlott célpont: <strong>${escapeHtml(info.tripTarget)}</strong>.</p>
+        <span class="badge" style="margin-bottom:0.5rem;">65+ díjmentes utazás</span>
+        <h4>Kirándulás innen: ${escapeHtml(info.city)}</h4>
+        <p style="font-size:0.88rem;color:var(--text-muted);">${escapeHtml(info.transport)}. Ajánlott célpont: <strong>${escapeHtml(info.tripTarget)}</strong>.</p>
       </div>
-      <button class="btn btn-primary" onclick='openInSimulator(${JSON.stringify(p1)})'>▶ Útvonalterv kérése</button>
+      <button class="btn btn-primary" onclick='openInSimulator(${JSON.stringify(p1)})'>Útvonalterv kérése</button>
     </div>
-    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.75rem;">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
       <div>
-        <h4 style="margin:0 0 0.4rem 0;">♨️ TB-Gyógyfürdő a közelben</h4>
-        <p style="font-size:0.85rem;margin:0;color:var(--text-muted);">Ajánlott gyógyfürdők: <strong>${escapeHtml(info.bath)}</strong>.</p>
+        <span class="badge" style="margin-bottom:0.5rem;">Egészség és fürdő</span>
+        <h4>TB-gyógyfürdő a közelben</h4>
+        <p style="font-size:0.88rem;color:var(--text-muted);">Ajánlott gyógyfürdők: <strong>${escapeHtml(info.bath)}</strong>.</p>
       </div>
-      <button class="btn btn-primary" onclick='openInSimulator(${JSON.stringify(p2)})'>▶ TB-beutaló menete</button>
+      <button class="btn btn-secondary" onclick='openInSimulator(${JSON.stringify(p2)})'>TB-beutaló menete</button>
     </div>
-    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.75rem;">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
       <div>
-        <h4 style="margin:0 0 0.4rem 0;">🏛️ Kormányablak &amp; 1818</h4>
-        <p style="font-size:0.85rem;margin:0;color:var(--text-muted);">${escapeHtml(info.market)}.</p>
+        <span class="badge" style="margin-bottom:0.5rem;">Helyi ügyintézés</span>
+        <h4>Kormányablak és 1818</h4>
+        <p style="font-size:0.88rem;color:var(--text-muted);">${escapeHtml(info.market)}.</p>
       </div>
-      <button class="btn btn-primary" onclick='openInSimulator(${JSON.stringify(p3)})'>▶ Ügyintézési segédlet</button>
+      <button class="btn btn-secondary" onclick='openInSimulator(${JSON.stringify(p3)})'>Ügyintézési segédlet</button>
     </div>
   `;
 }
@@ -309,8 +312,8 @@ function selectDeviceGuide(devKey) {
   const container = document.getElementById("device-specific-guide");
   if (!container) return;
   container.innerHTML = `
-    <h3 style="margin-top:0;">${guide.title}</h3>
-    ${guide.steps.map((s) => `<div class="prompt-preview" style="margin-bottom:0.65rem;">${s}</div>`).join("")}
+    <h3>${guide.title}</h3>
+    ${guide.steps.map((s) => `<div class="guide-step">${s}</div>`).join("")}
   `;
 }
 
@@ -541,7 +544,7 @@ function switchSection(secKey) {
   Object.keys(navMap).forEach((k) => {
     const btn = document.getElementById(navMap[k]);
     if (!btn) return;
-    btn.className = k === secKey ? "btn btn-primary" : "btn";
+    btn.className = k === secKey ? "nav-tab active" : "nav-tab";
   });
 
   const bottomMap = {
@@ -581,10 +584,10 @@ function showToast(msg) {
   const banner = document.getElementById("toast-banner");
   document.getElementById("toast-text").innerText = msg;
   banner.classList.remove("hidden");
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => {
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
     banner.classList.add("hidden");
-  }, 3800);
+  }, 3600);
 }
 
 function copyText(text) {
@@ -605,26 +608,26 @@ function renderAllTemplateGrids() {
         (item, idx) => `
       <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
             <span class="badge">${escapeHtml(item.badge)}</span>
-            <span style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">${idx + 1}. minta</span>
+            <span style="font-size:0.78rem;color:var(--text-soft);font-weight:600;">${idx + 1}. minta</span>
           </div>
-          <h4 style="margin:0 0 0.75rem 0;font-size:1.05rem;">${escapeHtml(item.title)}</h4>
-          <p style="font-size:0.8rem;margin:0 0 0.5rem 0;color:var(--error);">
-            <strong>❌ Túl rövid kérdés:</strong> „${escapeHtml(item.badPrompt)}”
+          <h4>${escapeHtml(item.title)}</h4>
+          <p class="bad-prompt-note">
+            <strong>Túl rövid kérdés:</strong> „${escapeHtml(item.badPrompt)}”
           </p>
-          <div class="prompt-preview" style="font-size:0.85rem;margin-bottom:0.75rem;">
-            <strong>✅ Így kérdezze az AI-tól:</strong><br/>
+          <div class="prompt-preview" style="font-size:0.88rem;margin-bottom:0.75rem;padding:0.85rem 1rem;">
+            <strong>Így érdemes kérdezni:</strong><br/>
             „${escapeHtml(item.goodPrompt)}”
           </div>
-          <p style="font-size:0.8rem;color:var(--text-muted);margin:0;">
-            <strong>💡 Miért működik jól?</strong> ${escapeHtml(item.whyGood)}
+          <p class="why-good-note">
+            <strong>Miért működik jól?</strong> ${escapeHtml(item.whyGood)}
           </p>
         </div>
         <div class="action-row">
-          <button class="btn btn-primary" onclick='openInSimulator(${JSON.stringify(item.goodPrompt)})'>▶ Gyakorló / Élő AI</button>
-          <button class="btn btn-secondary" onclick='openExternalChatGPT(${JSON.stringify(item.goodPrompt)})'>🚀 ChatGPT</button>
-          <button class="btn" onclick='copyText(${JSON.stringify(item.goodPrompt)})'>📋 Másolás</button>
+          <button class="btn btn-compact btn-primary" onclick='openInSimulator(${JSON.stringify(item.goodPrompt)})'>Kipróbálás</button>
+          <button class="btn btn-compact btn-secondary" onclick='openExternalChatGPT(${JSON.stringify(item.goodPrompt)})'>ChatGPT</button>
+          <button class="btn btn-compact" onclick='copyText(${JSON.stringify(item.goodPrompt)})'>Másolás</button>
         </div>
       </div>
     `
@@ -726,10 +729,10 @@ function answerScamQuiz(choice) {
   const item = SCAM_CASES[activeScamIndex];
   const correct = (choice === "scam") === item.isScam;
   const exp = document.getElementById("scam-explanation");
-  exp.classList.remove("hidden");
+  exp.className = `scam-feedback ${correct ? "is-correct" : "is-caution"}`;
   exp.innerHTML = `
     <div style="font-weight:700;margin-bottom:0.4rem;">
-      ${correct ? "🎉 Kitűnő meglátás!" : "💡 Érdemes óvatosnak lenni! Nézzük meg, miért:"}
+      ${correct ? "Kitűnő meglátás!" : "Érdemes óvatosnak lenni — nézzük meg, miért:"}
     </div>
     <div>${item.explanation}</div>
   `;
@@ -744,7 +747,8 @@ function resetSimulatorWithWelcome() {
   const log = document.getElementById("sim-chat-log");
   log.innerHTML = `
     <div class="bubble-ai">
-      <strong>🤖 OkosTárs AI (${escapeHtml(getEffectiveCity())}):</strong> Jó napot kívánok, ${escapeHtml(userProfile.name)}! Itt biztonságban gyakorolhat, vagy ha megadott Gemini / OpenAI API-kulcsot, közvetlenül a valódi AI-val beszélgethet.
+      <span class="bubble-sender">OkosTárs (${escapeHtml(getEffectiveCity())})</span>
+      Jó napot kívánok, ${escapeHtml(userProfile.name)}! Itt biztonságban gyakorolhat, vagy ha megadott Gemini / OpenAI API-kulcsot, közvetlenül a valódi AI-val beszélgethet.
     </div>
   `;
 }
@@ -792,11 +796,11 @@ async function handleSimulatorSubmit() {
   aDiv.className = "bubble-ai";
 
   if (aiConfig.mode !== "simulator" && aiConfig.apiKey.trim().length > 8) {
-    aDiv.innerText = "⏳ Valódi AI válaszának lekérése...";
+    aDiv.innerText = "Valódi AI válaszának lekérése...";
     log.appendChild(aDiv);
     try {
       const liveText = await callLiveAiProvider(userText);
-      aDiv.innerHTML = `<strong>⚡ Valódi Élő AI válasza:</strong><br/>${escapeHtml(liveText).replace(/\n/g, "<br/>")}`;
+      aDiv.innerHTML = `<span class="bubble-sender">Valódi Élő AI</span>${escapeHtml(liveText).replace(/\n/g, "<br/>")}`;
     } catch (err) {
       aDiv.innerHTML = generateResponseHtml(userText);
     }
@@ -811,24 +815,24 @@ function generateResponseHtml(q) {
   const lower = q.toLowerCase();
   const info = getCityInfo();
   if (lower.includes("egyszerűbben") || lower.includes("rövidebb")) {
-    return `<strong>🤖 OkosTárs AI válasza:</strong><br/>1. Nincs ok az ijedtségre, minden lépést saját tempóban végezhet.<br/>2. A hivatalos vagy orvosi ügyekben egyeztessen a helyi szakemberrel (${escapeHtml(info.city)}).<br/>3. Bármikor kérdezhet újra!`;
+    return `<span class="bubble-sender">OkosTárs</span>1. Nincs ok az ijedtségre, minden lépést saját tempóban végezhet.<br/>2. A hivatalos vagy orvosi ügyekben egyeztessen a helyi szakemberrel (${escapeHtml(info.city)}).<br/>3. Bármikor kérdezhet újra.`;
   }
   if (lower.includes("lelet") || lower.includes("eeszt") || lower.includes("hypertonia") || lower.includes("koleszterin")) {
-    return `<strong>🤖 OkosTárs AI válasza (${escapeHtml(info.city)}):</strong><br/>• <strong>Enyhe hypertonia:</strong> enyhén magas vérnyomást jelent.<br/>• <strong>Emelkedett LDL-koleszterin:</strong> a vérzsír egyik fajtája, amelynél érdemes kevesebb zsíros ételt és több zöldséget fogyasztani.<br/>• <strong>Gonarthrosis:</strong> a térdízületi porc természetes kopása.<br/><em>Javasolt kérdés a háziorvoshoz: „Kiírható-e TB-támogatott fürdőkezelés (${escapeHtml(info.bath)})?”</em>`;
+    return `<span class="bubble-sender">OkosTárs (${escapeHtml(info.city)})</span>• <strong>Enyhe hypertonia:</strong> enyhén magas vérnyomást jelent.<br/>• <strong>Emelkedett LDL-koleszterin:</strong> a vérzsír egyik fajtája, amelynél érdemes kevesebb zsíros ételt és több zöldséget fogyasztani.<br/>• <strong>Gonarthrosis:</strong> a térdízületi porc természetes kopása.<br/><em>Javasolt kérdés a háziorvoshoz: „Kiírható-e TB-támogatott fürdőkezelés (${escapeHtml(info.bath)})?”</em>`;
   }
   if (lower.includes("kirándul") || lower.includes("máv") || lower.includes("fürdő")) {
-    return `<strong>🤖 OkosTárs AI válasza (${escapeHtml(info.city)}):</strong><br/>• <strong>65+ díjmentes közlekedés:</strong> ${escapeHtml(info.transport)}.<br/>• <strong>Ajánlott úti cél:</strong> ${escapeHtml(info.tripTarget)}.<br/>• <strong>Gyógyfürdő a közelben:</strong> ${escapeHtml(info.bath)}.`;
+    return `<span class="bubble-sender">OkosTárs (${escapeHtml(info.city)})</span>• <strong>65+ díjmentes közlekedés:</strong> ${escapeHtml(info.transport)}.<br/>• <strong>Ajánlott úti cél:</strong> ${escapeHtml(info.tripTarget)}.<br/>• <strong>Gyógyfürdő a közelben:</strong> ${escapeHtml(info.bath)}.`;
   }
   if (lower.includes("krumpli") || lower.includes("recept") || lower.includes("tejföl")) {
-    return "<strong>🤖 OkosTárs AI válasza:</strong><br/><strong>Tejfölös-hagymás tepsis burgonya (2 főre, 25 perc):</strong><br/>1. 4 közepes krumplit karikázzon fel, és sós vízben főzze elő 8 percig.<br/>2. A hagymát pirítsa üvegesre kevés magyar pirospaprikával, majd keverje el 1 pohár tejföllel és 2 felvert tojással.<br/>3. Forgassa össze a krumplival, és 15 perc alatt süsse aranybarnára!";
+    return `<span class="bubble-sender">OkosTárs</span><strong>Tejfölös-hagymás tepsis burgonya (2 főre, 25 perc):</strong><br/>1. 4 közepes krumplit karikázzon fel, és sós vízben főzze elő 8 percig.<br/>2. A hagymát pirítsa üvegesre kevés magyar pirospaprikával, majd keverje el 1 pohár tejföllel és 2 felvert tojással.<br/>3. Forgassa össze a krumplival, és 15 perc alatt süsse aranybarnára!`;
   }
   if (lower.includes("számla") || lower.includes("mvm") || lower.includes("levél") || lower.includes("reklam")) {
-    return `<strong>🤖 OkosTárs AI válasza:</strong><br/><strong>Tárgy: Számlakifogás és felülvizsgálati kérelem</strong><br/>Tisztelt Ügyfélszolgálat! Alulírott ${escapeHtml(userProfile.name)} (${escapeHtml(info.city)}) kérem a részemre kiállított 42.000 Ft-os számla tételes felülvizsgálatát, mivel szokásos havi fogyasztásunk 8.000 Ft körül alakul. Kérem a mérőállás ellenőrzését és kamatmentes részletfizetés biztosítását. Tisztelettel: ${escapeHtml(userProfile.name)}`;
+    return `<span class="bubble-sender">OkosTárs</span><strong>Tárgy: Számlakifogás és felülvizsgálati kérelem</strong><br/>Tisztelt Ügyfélszolgálat! Alulírott ${escapeHtml(userProfile.name)} (${escapeHtml(info.city)}) kérem a részemre kiállított 42.000 Ft-os számla tételes felülvizsgálatát, mivel szokásos havi fogyasztásunk 8.000 Ft körül alakul. Kérem a mérőállás ellenőrzését és kamatmentes részletfizetés biztosítását. Tisztelettel: ${escapeHtml(userProfile.name)}`;
   }
   if (lower.includes("csalás") || lower.includes("sms") || lower.includes("posta")) {
-    return "<strong>🤖 OkosTárs AI válasza:</strong><br/>🚨 <strong>VIGYÁZAT, EZ CSALÁS!</strong> A Magyar Posta hivatalos oldala a <code>posta.hu</code>, soha nem küld <code>.top</code> végződésű linket. A csalók a 640 Ft-os fizetés ürügyén a bankkártya-adatait szeretnék megszerezni.";
+    return `<span class="bubble-sender">OkosTárs</span><strong>VIGYÁZAT, EZ CSALÁS.</strong> A Magyar Posta hivatalos oldala a <code>posta.hu</code>, soha nem küld <code>.top</code> végződésű linket. A csalók a 640 Ft-os fizetés ürügyén a bankkártya-adatait szeretnék megszerezni.`;
   }
-  return `<strong>🤖 OkosTárs AI válasza (${escapeHtml(info.city)}):</strong><br/>Köszönöm a kérdését, ${escapeHtml(userProfile.name)}! A lenti <strong>„🚀 Kérdés megnyitása valódi ChatGPT-ben”</strong> gombbal ezt a kérdést egyetlen kattintással megnyithatja az élő ChatGPT-ben is!`;
+  return `<span class="bubble-sender">OkosTárs (${escapeHtml(info.city)})</span>Köszönöm a kérdését, ${escapeHtml(userProfile.name)}! A lenti <strong>„Megnyitás valódi ChatGPT-ben”</strong> gombbal ezt a kérdést egyetlen kattintással megnyithatja az élő ChatGPT-ben is.`;
 }
 
 let isReadingPage = false;
@@ -840,7 +844,7 @@ function readCurrentSectionAloud() {
   if (isReadingPage) {
     window.speechSynthesis.cancel();
     isReadingPage = false;
-    document.getElementById("read-btn-label").innerText = "🔊 Oldal felolvasása";
+    document.getElementById("read-btn-label").innerText = "Felolvasás";
     return;
   }
   const visibleSec = Array.from(document.querySelectorAll(".app-section")).find((s) => !s.classList.contains("hidden"));
@@ -850,10 +854,10 @@ function readCurrentSectionAloud() {
   utter.rate = 0.95;
   utter.onend = () => {
     isReadingPage = false;
-    document.getElementById("read-btn-label").innerText = "🔊 Oldal felolvasása";
+    document.getElementById("read-btn-label").innerText = "Felolvasás";
   };
   isReadingPage = true;
-  document.getElementById("read-btn-label").innerText = "⏹️ Felolvasás megállítása";
+  document.getElementById("read-btn-label").innerText = "Megállítás";
   window.speechSynthesis.speak(utter);
 }
 

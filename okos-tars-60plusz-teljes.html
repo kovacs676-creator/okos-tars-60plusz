@@ -3,44 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>OkosTárs 60+ – Mobilra Optimalizált Magyar AI Oktató és Valódi AI Segéd</title>
-  <meta name="description" content="Senior-barát, mobiltelefonra is optimalizált, magyar viszonyokra (EESZT, MVM, MÁV 65+, magyar városok) szabott interaktív mesterséges intelligencia oktató, szimulátor és valódi élő AI-kliens." />
+  <title>OkosTárs 60+ – Magyar AI Útmutató és Gyakorló</title>
+  <meta name="description" content="Világos, átlátható, magyar viszonyokra (EESZT, MVM, MÁV 65+, hazai városok) szabott mesterséges intelligencia útmutató, gyakorló és élő AI-segéd 60 év felettieknek." />
   <style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap');
+
 :root {
-  --bg-page: hsl(42, 33%, 97%);
-  --bg-card: hsl(0, 0%, 100%);
-  --bg-subtle: hsl(40, 28%, 92%);
-  --text-main: hsl(215, 28%, 14%);
-  --text-muted: hsl(215, 16%, 36%);
-  --primary: hsl(205, 80%, 32%);
-  --primary-hover: hsl(205, 84%, 25%);
-  --primary-fg: hsl(0, 0%, 100%);
-  --secondary: hsl(38, 45%, 88%);
-  --secondary-fg: hsl(215, 28%, 14%);
-  --border: hsl(38, 22%, 80%);
-  --border-strong: hsl(205, 70%, 35%);
-  --success: hsl(145, 65%, 28%);
-  --warning: hsl(28, 88%, 36%);
-  --error: hsl(355, 74%, 38%);
-  --radius-lg: 16px;
-  --radius-md: 12px;
-  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.11);
+  /* Warm paper & deep pine editorial palette */
+  --bg-page: #faf8f4;
+  --bg-card: #ffffff;
+  --bg-subtle: #f2eee6;
+  --bg-tint: #ebf3f0;
+
+  --text-main: #1b2420;
+  --text-muted: #4b5752;
+  --text-soft: #64706a;
+
+  --primary: #1b5e4b;
+  --primary-hover: #144739;
+  --primary-fg: #ffffff;
+
+  --accent-warm: #8f4f24;
+  --accent-warm-bg: #f6ede4;
+
+  --secondary: #f2eee6;
+  --secondary-hover: #e7e1d5;
+  --secondary-fg: #1b2420;
+
+  --border: #e3ddd1;
+  --border-strong: #c9c1b2;
+
+  --success: #1f6b43;
+  --success-bg: #ecf6f0;
+  --warning: #8f5314;
+  --error: #a62639;
+  --error-bg: #fdf1f2;
+
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+
+  --shadow-xs: 0 1px 2px rgba(27, 36, 32, 0.04);
+  --shadow-sm: 0 2px 8px rgba(27, 36, 32, 0.05);
+  --shadow-md: 0 12px 28px rgba(27, 36, 32, 0.1);
 }
 
 html.high-contrast {
-  --bg-page: hsl(0, 0%, 100%);
-  --bg-card: hsl(0, 0%, 100%);
-  --bg-subtle: hsl(50, 100%, 93%);
-  --text-main: hsl(0, 0%, 4%);
-  --text-muted: hsl(0, 0%, 16%);
-  --primary: hsl(212, 100%, 22%);
-  --primary-hover: hsl(212, 100%, 16%);
-  --primary-fg: hsl(0, 0%, 100%);
-  --secondary: hsl(48, 100%, 84%);
-  --secondary-fg: hsl(0, 0%, 4%);
-  --border: hsl(0, 0%, 20%);
-  --border-strong: hsl(212, 100%, 22%);
+  --bg-page: #ffffff;
+  --bg-card: #ffffff;
+  --bg-subtle: #f4f4f0;
+  --bg-tint: #eef3fb;
+  --text-main: #000000;
+  --text-muted: #1f1f1f;
+  --text-soft: #2e2e2e;
+  --primary: #0b3d91;
+  --primary-hover: #072a66;
+  --primary-fg: #ffffff;
+  --accent-warm: #7a3800;
+  --accent-warm-bg: #fff3c4;
+  --secondary: #f0f0f0;
+  --secondary-hover: #e0e0e0;
+  --secondary-fg: #000000;
+  --border: #222222;
+  --border-strong: #000000;
+  --error: #990012;
+  --success: #005a2b;
 }
 
 html {
@@ -51,8 +81,8 @@ html {
 }
 
 html.font-normal { font-size: 17px; }
-html.font-large { font-size: 19.5px; }
-html.font-xlarge { font-size: 22px; }
+html.font-large { font-size: 19px; }
+html.font-xlarge { font-size: 21.5px; }
 
 *, *::before, *::after {
   box-sizing: inherit;
@@ -63,43 +93,97 @@ body {
   padding: 0;
   background-color: var(--bg-page);
   color: var(--text-main);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   overflow-wrap: break-word;
   word-break: break-word;
 }
 
-.container {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  color: var(--text-main);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
-/* Mobil Előnézet Keret Asztali Gépen */
+h2 {
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  font-weight: 700;
+  margin: 0.35rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 0.65rem;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 0.45rem;
+  color: var(--text-main);
+}
+
+p {
+  margin: 0 0 0.9rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--bg-subtle);
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  stroke-width: 1.85;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Desktop Mobile Preview Frame */
 body.mobile-preview-active {
-  background-color: hsl(215, 22%, 22%);
-  padding: 14px 0 40px;
+  background-color: #242b28;
+  padding: 18px 0 44px;
 }
 
 body.mobile-preview-active #app-shell {
   max-width: 412px;
   margin: 0 auto;
-  border: 4px solid var(--primary);
+  border: 3px solid #3c4742;
   border-radius: 28px;
   overflow: hidden;
   background-color: var(--bg-page);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.4);
   position: relative;
 }
 
+/* Header & Navigation */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--bg-card);
-  border-bottom: 2px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
 }
 
 .header-top {
@@ -107,91 +191,186 @@ body.mobile-preview-active #app-shell {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.7rem 0;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 0;
 }
 
-.brand {
-  display: flex;
+.brand-btn {
+  display: inline-flex;
   align-items: center;
   gap: 0.75rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
   min-width: 0;
 }
 
+.brand-btn:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
 .brand-badge {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: var(--radius-md);
   background: var(--primary);
   color: var(--primary-fg);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 1.1rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
   flex-shrink: 0;
-  border: none;
-  cursor: pointer;
 }
 
-.brand h1 {
+.brand-text h1 {
   margin: 0;
-  font-size: 1.15rem;
-  line-height: 1.2;
+  font-size: 1.2rem;
+  line-height: 1.15;
 }
 
-.brand p {
+.brand-text p {
   margin: 0.15rem 0 0;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 
-.nav-bar {
+.font-segment {
+  display: inline-flex;
+  align-items: center;
   background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  gap: 2px;
+}
+
+.font-segment .btn-compact {
+  border: none;
+  background: transparent;
+  min-height: 36px;
+  min-width: 38px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+.font-segment .btn-compact.btn-primary {
+  background: var(--bg-card);
+  color: var(--primary);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Editorial Horizontal Tab Bar (Desktop) */
+.nav-bar {
+  background: var(--bg-card);
   border-top: 1px solid var(--border);
-  padding: 0.55rem 0;
 }
 
 .nav-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.15rem;
+  padding: 0.2rem 0 0;
 }
 
+.nav-tab {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 0.6rem 0.62rem 0.55rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  border-radius: 6px 6px 0 0;
+}
+
+.nav-tab:hover {
+  color: var(--text-main);
+  background: var(--bg-subtle);
+}
+
+.nav-tab:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.nav-tab.active {
+  color: var(--primary);
+  font-weight: 700;
+  border-bottom-color: var(--primary);
+  background: transparent;
+}
+
+.nav-num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.nav-tab.active .nav-num {
+  color: var(--primary);
+}
+
+/* Buttons */
 .btn {
   cursor: pointer;
-  font-family: inherit;
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
   min-height: 46px;
-  padding: 0.5rem 0.9rem;
+  padding: 0.55rem 1rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--bg-card);
   color: var(--text-main);
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   text-decoration: none;
+  line-height: 1.25;
 }
 
 .btn-compact {
-  min-height: 38px;
-  padding: 0.35rem 0.65rem;
+  min-height: 40px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.84rem;
 }
 
 .btn:hover {
   border-color: var(--primary);
+  background: var(--bg-subtle);
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn:focus-visible {
@@ -207,71 +386,265 @@ body.mobile-preview-active #app-shell {
 
 .btn-primary:hover {
   background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: var(--primary-fg);
 }
 
 .btn-secondary {
   background: var(--secondary);
   color: var(--secondary-fg);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--secondary-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--primary);
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+
+.btn-ghost:hover {
+  background: var(--bg-tint);
+  border-color: transparent;
 }
 
 .btn-danger {
   background: var(--error);
-  color: #fff;
+  color: #ffffff;
   border-color: var(--error);
+}
+
+.btn-danger:hover {
+  background: #871d2d;
+  border-color: #871d2d;
+  color: #ffffff;
 }
 
 .btn-success {
   background: var(--success);
-  color: #fff;
+  color: #ffffff;
   border-color: var(--success);
 }
 
+.btn-success:hover {
+  background: #175434;
+  border-color: #175434;
+  color: #ffffff;
+}
+
+/* Contextual Welcome Strip (quiet, editorial) */
+.welcome-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem 1.15rem;
+  background: var(--bg-tint);
+  border: 1px solid #d3e3dc;
+  border-radius: var(--radius-md);
+}
+
+html.high-contrast .welcome-bar {
+  border: 2px solid var(--border);
+}
+
+.welcome-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text-main);
+}
+
+.welcome-sub {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+/* Section Layout (No heavy outer card wrappers!) */
+.section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 0 4rem;
+}
+
+.section-header {
+  margin-bottom: 1.35rem;
+  max-width: 76ch;
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 0.25rem;
+}
+
+.lead-text {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 70ch;
+}
+
+.subsection-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 2rem 0 0.85rem;
+  color: var(--text-main);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Cards & Panels (used purposefully, never double-nested) */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.35rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.builder-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
   box-shadow: var(--shadow-sm);
 }
 
-.card-highlight {
-  border: 2px solid var(--border-strong);
-}
-
-.welcome-bar {
-  background: var(--bg-card);
-  border: 2px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1rem 1.15rem;
+/* Topic Directory Links on Home */
+.topic-link-card {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.15rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 58px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.topic-link-card:hover {
+  border-color: var(--primary);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.topic-link-card:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.topic-link-card.topic-featured {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+}
+
+.topic-link-card.topic-featured:hover {
+  background: var(--primary-hover);
+}
+
+.topic-link-card.topic-featured .topic-meta {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.topic-meta {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+/* Editorial Rule Lists on Home */
+.rules-grid {
+  margin-top: 1.75rem;
+}
+
+.rule-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+}
+
+.rule-card-warn {
+  background: #fdfbf7;
+  border-left: 4px solid var(--accent-warm);
+}
+
+.rule-card ol,
+.rule-card ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.rule-card li {
+  margin-bottom: 0.55rem;
+  color: var(--text-main);
+}
+
+.rule-card li:last-child {
+  margin-bottom: 0;
+}
+
+/* Drawers */
 .settings-drawer {
   background: var(--bg-subtle);
-  border-top: 2px solid var(--border-strong);
-  border-bottom: 2px solid var(--border-strong);
-  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 0;
   max-height: 78vh;
   overflow-y: auto;
 }
 
 .mobile-chapter-drawer {
-  background: var(--bg-subtle);
-  border-top: 2px solid var(--border-strong);
-  padding: 0.85rem;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  border-bottom: 2px solid var(--primary);
+  padding: 1rem;
+  box-shadow: var(--shadow-md);
 }
 
 .mobile-chapter-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem;
-  margin-top: 0.5rem;
+  margin-top: 0.65rem;
 }
 
+/* Bottom Mobile Navigation */
 .mobile-bottom-nav {
   display: none;
   position: fixed;
@@ -280,8 +653,8 @@ body.mobile-preview-active #app-shell {
   right: 0;
   z-index: 50;
   background: var(--bg-card);
-  border-top: 2px solid var(--border-strong);
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid var(--border-strong);
+  box-shadow: 0 -4px 16px rgba(27, 36, 32, 0.08);
 }
 
 .mobile-bottom-grid {
@@ -291,174 +664,323 @@ body.mobile-preview-active #app-shell {
 
 .mnav-btn {
   border: none;
+  border-top: 3px solid transparent;
   background: transparent;
-  color: var(--text-main);
-  padding: 0.5rem 0.25rem;
-  min-height: 56px;
-  font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0.45rem 0.25rem 0.55rem;
+  min-height: 58px;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.15rem;
+  gap: 0.2rem;
   cursor: pointer;
 }
 
 .mnav-btn.active {
-  background: var(--primary);
-  color: var(--primary-fg);
+  color: var(--primary);
+  font-weight: 700;
+  border-top-color: var(--primary);
+  background: var(--bg-tint);
 }
 
+/* Grids */
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.15rem;
 }
 
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 1.1rem;
-}
-
-.section-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding: 1.25rem 0 3.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 1.15rem;
 }
 
 .hidden {
   display: none !important;
 }
 
+/* Tag / Small Meta Label */
 .badge {
   display: inline-block;
-  padding: 0.25rem 0.65rem;
-  border-radius: 8px;
-  background: var(--secondary);
-  color: var(--secondary-fg);
-  font-size: 0.75rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+/* Forms */
+.field-label {
+  display: block;
+  font-size: 0.88rem;
   font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.35rem;
 }
 
 .form-control {
   width: 100%;
-  font-family: inherit;
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
   min-height: 48px;
-  padding: 0.6rem 0.8rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--bg-page);
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
   color: var(--text-main);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(27, 94, 75, 0.16);
+}
+
+/* Editorial Prompt Preview Callout */
 .prompt-preview {
   background: var(--bg-subtle);
-  border: 2px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  padding: 1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.2rem;
+}
+
+.prompt-preview-text {
+  margin: 0 0 0.85rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.bad-prompt-note {
+  font-size: 0.84rem;
+  margin: 0 0 0.6rem;
+  color: var(--error);
+}
+
+.why-good-note {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0;
 }
 
 .action-row {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+/* Ingredient Chips */
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
   gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+/* Chat / Simulator */
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.preset-row .btn {
+  min-height: 42px;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.85rem;
 }
 
 .chat-log {
   background: var(--bg-page);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 1rem;
+  padding: 1.15rem;
+  min-height: 220px;
   max-height: 460px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.9rem;
 }
 
 .bubble-user {
   align-self: flex-end;
   background: var(--primary);
   color: var(--primary-fg);
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-md);
-  max-width: 88%;
+  padding: 0.85rem 1.1rem;
+  border-radius: 14px 14px 4px 14px;
+  max-width: 84%;
+  line-height: 1.55;
 }
 
 .bubble-ai {
   align-self: flex-start;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  padding: 0.95rem 1.05rem;
-  border-radius: var(--radius-md);
-  max-width: 92%;
-  box-shadow: var(--shadow-sm);
+  padding: 1rem 1.15rem;
+  border-radius: 14px 14px 14px 4px;
+  max-width: 90%;
+  box-shadow: var(--shadow-xs);
+  line-height: 1.65;
 }
 
+.bubble-sender {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  margin-bottom: 0.3rem;
+}
+
+/* Scam Quiz Feedback */
+.scam-feedback {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+}
+
+.scam-feedback.is-correct {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+
+.scam-feedback.is-caution {
+  background: var(--accent-warm-bg);
+  border-color: var(--accent-warm);
+}
+
+/* Device Guide Step Cards */
+.guide-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Toast Notification */
 .toast {
   position: fixed;
   bottom: 4.5rem;
-  right: 1rem;
-  left: 1rem;
+  right: 1.25rem;
+  left: 1.25rem;
   z-index: 60;
-  background: var(--primary);
-  color: var(--primary-fg);
+  background: var(--text-main);
+  color: #ffffff;
   padding: 0.85rem 1.15rem;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
-  font-weight: 700;
-  font-size: 0.85rem;
+  font-weight: 600;
+  font-size: 0.88rem;
   max-width: 420px;
   margin-left: auto;
 }
 
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 1.5rem 0 2.5rem;
+  padding: 1.75rem 0 2.5rem;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
 }
 
-.mobile-menu-trigger {
-  display: none;
+.desktop-preview-btn {
+  display: inline-flex;
 }
 
-/* Mobiltelefon (<768px) ÉS Mobil Előnézet szabályok */
+/* Mobile (<768px) Rules */
 @media (max-width: 767px) {
-  .container { padding: 0 0.85rem; }
+  .container { padding: 0 1rem; }
   .desktop-only-nav { display: none !important; }
-  .mobile-menu-trigger { display: inline-flex !important; }
+  .desktop-preview-btn { display: none !important; }
   .mobile-bottom-nav { display: block !important; }
-  .card { padding: 1rem; }
-  .grid-2, .grid-3 { grid-template-columns: 1fr !important; }
+
+  .header-top {
+    padding: 0.55rem 0;
+    gap: 0.5rem;
+  }
+
+  .brand-badge {
+    width: 2.15rem;
+    height: 2.15rem;
+    font-size: 0.92rem;
+  }
+
+  .brand-text h1 {
+    font-size: 1.05rem;
+  }
+
+  .brand-text p {
+    font-size: 0.74rem;
+  }
+
+  .toolbar {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .contrast-label {
+    display: none;
+  }
+
+  .welcome-bar {
+    padding: 0.85rem 1rem;
+  }
+
+  .card,
+  .builder-panel,
+  .rule-card {
+    padding: 1.1rem;
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr !important;
+  }
+
   .action-row {
     flex-direction: column;
     align-items: stretch;
   }
+
   .action-row > .btn {
     width: 100%;
     min-height: 48px;
   }
+
   .section-stack {
-    padding-bottom: 5.5rem;
+    padding: 1rem 0 5.75rem;
+    gap: 1.15rem;
   }
 }
 
-body.mobile-preview-active .container { padding: 0 0.85rem; }
+/* Desktop Mobile Preview Mode */
+body.mobile-preview-active .container { padding: 0 1rem; }
 body.mobile-preview-active .desktop-only-nav { display: none !important; }
-body.mobile-preview-active .mobile-menu-trigger { display: inline-flex !important; }
 body.mobile-preview-active .mobile-bottom-nav {
   display: block !important;
   position: sticky;
   bottom: 0;
 }
-body.mobile-preview-active .card { padding: 1rem; }
+body.mobile-preview-active .card,
+body.mobile-preview-active .builder-panel,
+body.mobile-preview-active .rule-card { padding: 1.1rem; }
 body.mobile-preview-active .grid-2,
 body.mobile-preview-active .grid-3 {
   grid-template-columns: 1fr !important;
@@ -474,11 +996,11 @@ body.mobile-preview-active .action-row > .btn {
 
 @media print {
   .no-print { display: none !important; }
-  body { background: #fff; color: #000; font-size: 13pt; }
-  .card { box-shadow: none; border: 1px solid #444; }
+  body { background: #ffffff; color: #000000; font-size: 12.5pt; }
+  .card, .builder-panel, .guide-step { box-shadow: none; border: 1px solid #444444; }
 }
 
-</style>
+  </style>
 </head>
 <body>
 
@@ -486,42 +1008,50 @@ body.mobile-preview-active .action-row > .btn {
 
     <header class="site-header no-print">
       <div class="container header-top">
-        <div class="brand">
-          <button class="brand-badge" onclick="switchSection('home')" aria-label="Kezdőlap">60+</button>
-          <div>
+        <button class="brand-btn" onclick="switchSection('home')" title="Kezdőlap">
+          <span class="brand-badge" aria-hidden="true">60+</span>
+          <span class="brand-text">
             <h1>OkosTárs 60+</h1>
-            <p id="profile-summary-badge">📍 Budapest • Android • Szimulátor + 1-kattintásos AI</p>
-          </div>
-        </div>
+            <p id="profile-summary-badge">Budapest · Android · Gyakorló mód</p>
+          </span>
+        </button>
 
         <div class="toolbar" role="toolbar" aria-label="Olvasási és személyre szabási eszközök">
-          <button id="btn-font-normal" class="btn btn-compact" onclick="setFontSize('normal')">A</button>
-          <button id="btn-font-large" class="btn btn-compact btn-primary" onclick="setFontSize('large')">A+</button>
-          <button id="btn-font-xlarge" class="btn btn-compact" onclick="setFontSize('xlarge')">A++</button>
-          <button id="btn-contrast" class="btn btn-compact btn-secondary" onclick="toggleHighContrast()">👁️</button>
-          <button id="btn-mobile-preview" class="btn btn-compact btn-secondary" onclick="toggleMobilePreviewMode()">
-            📱 <span id="mobile-preview-label">Mobil nézet</span>
+          <div class="font-segment" role="group" aria-label="Betűméret">
+            <button id="btn-font-normal" class="btn btn-compact" onclick="setFontSize('normal')" title="Normál betűméret">A</button>
+            <button id="btn-font-large" class="btn btn-compact btn-primary" onclick="setFontSize('large')" title="Nagy betűméret">A+</button>
+            <button id="btn-font-xlarge" class="btn btn-compact" onclick="setFontSize('xlarge')" title="Extra nagy betűméret">A++</button>
+          </div>
+          <button id="btn-contrast" class="btn btn-compact btn-secondary" onclick="toggleHighContrast()" aria-label="Kontraszt mód" title="Erős kontraszt">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+            <span class="contrast-label">Kontraszt</span>
           </button>
-          <button id="btn-toggle-settings" class="btn btn-compact btn-primary" onclick="toggleSettingsDrawer()">⚙️ Profil &amp; AI</button>
-          <button id="btn-mobile-chapters" class="btn btn-compact btn-primary mobile-menu-trigger" onclick="toggleMobileChapterDrawer()">☰ Témák</button>
+          <button id="btn-mobile-preview" class="btn btn-compact btn-secondary desktop-preview-btn" onclick="toggleMobilePreviewMode()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span id="mobile-preview-label">Mobil nézet</span>
+          </button>
+          <button id="btn-toggle-settings" class="btn btn-compact btn-primary" onclick="toggleSettingsDrawer()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Beállítások</span>
+          </button>
         </div>
       </div>
 
-      <!-- Mobilos Lenyíló 2-oszlopos Témaválasztó -->
+      <!-- Mobilos Lenyíló Témaválasztó -->
       <div id="mobile-chapter-drawer" class="mobile-chapter-drawer hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:0.8rem;">Válasszon fejezetet (érintse meg):</strong>
-          <button class="btn btn-compact" onclick="toggleMobileChapterDrawer()">✕ Bezár</button>
+          <strong style="font-size:0.9rem;">Fejezetek kiválasztása</strong>
+          <button class="btn btn-compact" onclick="toggleMobileChapterDrawer()">Bezárás</button>
         </div>
         <div class="mobile-chapter-grid">
-          <button class="btn" onclick="switchSection('home')">🏠 1. Alapok</button>
-          <button class="btn" onclick="switchSection('health')">🩺 2. Egészség</button>
-          <button class="btn" onclick="switchSection('kitchen')">🍲 3. Konyha &amp; Kert</button>
-          <button class="btn" onclick="switchSection('admin')">✉️ 4. Ügyintézés</button>
-          <button class="btn" onclick="switchSection('safety')">🛡️ 5. Csalásszűrő</button>
-          <button class="btn" onclick="switchSection('leisure')">👨‍👩‍👧‍👦 6. Család &amp; Mese</button>
-          <button class="btn btn-primary" onclick="switchSection('simulator')">💬 7. AI Szoba</button>
-          <button class="btn" onclick="switchSection('realtools')">📱 8. Készülék &amp; Puska</button>
+          <button class="btn" onclick="switchSection('home')">1. Alapok</button>
+          <button class="btn" onclick="switchSection('health')">2. Egészség</button>
+          <button class="btn" onclick="switchSection('kitchen')">3. Konyha &amp; Kert</button>
+          <button class="btn" onclick="switchSection('admin')">4. Ügyintézés</button>
+          <button class="btn" onclick="switchSection('safety')">5. Csalásszűrő</button>
+          <button class="btn" onclick="switchSection('leisure')">6. Család &amp; Mese</button>
+          <button class="btn btn-primary" onclick="switchSection('simulator')">7. Gyakorló</button>
+          <button class="btn" onclick="switchSection('realtools')">8. Készülék &amp; Puska</button>
         </div>
       </div>
 
@@ -530,14 +1060,14 @@ body.mobile-preview-active .action-row > .btn {
         <div class="container">
           <div class="grid-2">
             <div class="card">
-              <h3 style="margin-top:0;">📍 1. Személyre szabás és Magyar Lokalizáció</h3>
-              <div style="display:grid;gap:0.65rem;">
+              <h3>1. Személyre szabás és helyi példák</h3>
+              <div style="display:grid;gap:0.8rem;">
                 <div>
-                  <label for="prof-name"><strong>Hogyan szólíthatjuk Önt?</strong></label>
+                  <label class="field-label" for="prof-name">Hogyan szólíthatjuk Önt?</label>
                   <input id="prof-name" class="form-control" type="text" value="Kedves Látogató" placeholder="Pl. Éva néni, János bácsi, Kati" />
                 </div>
                 <div>
-                  <label for="prof-city"><strong>Város / Régió:</strong></label>
+                  <label class="field-label" for="prof-city">Város / Régió</label>
                   <select id="prof-city" class="form-control" onchange="handleCityPresetChange()">
                     <option value="Budapest">Budapest és környéke</option>
                     <option value="Debrecen">Debrecen és Hajdú-Bihar</option>
@@ -554,43 +1084,43 @@ body.mobile-preview-active .action-row > .btn {
                   </select>
                 </div>
                 <div>
-                  <label for="prof-custom-city"><strong>Vagy írja be saját települését:</strong></label>
+                  <label class="field-label" for="prof-custom-city">Vagy írja be saját települését</label>
                   <input id="prof-custom-city" class="form-control" type="text" placeholder="Pl. Gödöllő, Gyula, Keszthely..." />
                 </div>
                 <div>
-                  <label for="prof-device"><strong>Használt készülék:</strong></label>
+                  <label class="field-label" for="prof-device">Használt készülék</label>
                   <select id="prof-device" class="form-control">
-                    <option value="android">📱 Android okostelefon (Samsung, Xiaomi)</option>
-                    <option value="iphone">🍏 iPhone / iPad</option>
-                    <option value="windows">💻 Windows Számítógép / Laptop</option>
+                    <option value="android">Android okostelefon (Samsung, Xiaomi)</option>
+                    <option value="iphone">iPhone / iPad</option>
+                    <option value="windows">Windows számítógép / laptop</option>
                   </select>
                 </div>
-                <button class="btn btn-primary" onclick="saveUserProfile()">💾 Profil mentése és helyi példák frissítése</button>
+                <button class="btn btn-primary" onclick="saveUserProfile()">Profil mentése és példák frissítése</button>
               </div>
             </div>
 
             <div class="card">
-              <h3 style="margin-top:0;">⚡ 2. Valódi Élő AI-Kapcsolat (Gemini / ChatGPT)</h3>
-              <div style="display:grid;gap:0.65rem;">
+              <h3>2. Valódi élő AI-kapcsolat (opcionális)</h3>
+              <div style="display:grid;gap:0.8rem;">
                 <div>
-                  <label for="ai-mode-select"><strong>Működési mód a Gyakorló Szobában:</strong></label>
+                  <label class="field-label" for="ai-mode-select">Működési mód a Gyakorlóban</label>
                   <select id="ai-mode-select" class="form-control">
-                    <option value="simulator">🛡️ Beépített Okos Szimulátor (Ingyenes, kulcs nélkül)</option>
-                    <option value="gemini">✨ Valódi Élő Google Gemini AI (Gemini API-kulccsal)</option>
-                    <option value="openai">🤖 Valódi Élő OpenAI ChatGPT (OpenAI API-kulccsal)</option>
+                    <option value="simulator">Beépített Okos Szimulátor (ingyenes, kulcs nélkül)</option>
+                    <option value="gemini">Valódi Google Gemini AI (Gemini API-kulccsal)</option>
+                    <option value="openai">Valódi OpenAI ChatGPT (OpenAI API-kulccsal)</option>
                   </select>
                 </div>
                 <div>
-                  <label for="ai-api-key"><strong>API-kulcs (csak a saját böngészőjében tárolódik):</strong></label>
+                  <label class="field-label" for="ai-api-key">API-kulcs (kizárólag a saját böngészőjében tárolódik)</label>
                   <input id="ai-api-key" class="form-control" type="password" placeholder="AIzaSy... vagy sk-..." />
                 </div>
                 <div class="action-row">
-                  <button class="btn btn-primary" onclick="saveAiConfig()">💾 AI-kapcsolat mentése</button>
-                  <button class="btn btn-secondary" onclick="testLiveAiConnection()">🔌 Kapcsolat tesztelése</button>
+                  <button class="btn btn-primary" onclick="saveAiConfig()">Beállítás mentése</button>
+                  <button class="btn btn-secondary" onclick="testLiveAiConnection()">Kapcsolat tesztelése</button>
                 </div>
-                <div id="ai-test-feedback" style="font-size:0.8rem;font-weight:600;color:var(--text-muted);"></div>
-                <p style="font-size:0.8rem;color:var(--text-muted);margin:0;">
-                  💡 <strong>API-kulcs nélkül is használhat valódi AI-t!</strong> Minden sablonnál és a gyakorlóban is ott a <strong>„🚀 ChatGPT”</strong> gomb, amely telefonon is egyetlen érintéssel átviszi a magyar kérdést a valódi, ingyenes ChatGPT-be.
+                <div id="ai-test-feedback" style="font-size:0.84rem;font-weight:600;color:var(--text-muted);"></div>
+                <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">
+                  <strong>API-kulcs nélkül is használhat valódi AI-t:</strong> minden mintánál megtalálja a <strong>„Megnyitás ChatGPT-ben”</strong> gombot, amely egyetlen érintéssel átviszi a magyar kérdést az ingyenes ChatGPT-be.
                 </p>
               </div>
             </div>
@@ -598,17 +1128,17 @@ body.mobile-preview-active .action-row > .btn {
         </div>
       </div>
 
-      <!-- Asztali Főmenü (Mobilon elrejtve) -->
+      <!-- Asztali Főmenü (Editorial Tab Strip) -->
       <nav class="nav-bar desktop-only-nav" aria-label="Főmenü">
         <div class="container nav-list">
-          <button id="nav-home" class="btn btn-primary" onclick="switchSection('home')">🏠 1. Alapok &amp; Helyi Tippek</button>
-          <button id="nav-health" class="btn" onclick="switchSection('health')">🩺 2. Egészség (EESZT)</button>
-          <button id="nav-home-kitchen" class="btn" onclick="switchSection('kitchen')">🍲 3. Konyha &amp; Kert</button>
-          <button id="nav-admin" class="btn" onclick="switchSection('admin')">✉️ 4. Magyar Ügyintézés</button>
-          <button id="nav-safety" class="btn" onclick="switchSection('safety')">🛡️ 5. Csalásszűrő</button>
-          <button id="nav-leisure" class="btn" onclick="switchSection('leisure')">👨‍👩‍👧‍👦 6. Család &amp; 65+ Utazás</button>
-          <button id="nav-simulator" class="btn" onclick="switchSection('simulator')">💬 7. Gyakorló &amp; Élő AI</button>
-          <button id="nav-realtools" class="btn" onclick="switchSection('realtools')">📱 8. Saját Készülék &amp; Puska</button>
+          <button id="nav-home" class="nav-tab active" onclick="switchSection('home')"><span class="nav-num">01</span> Alapok</button>
+          <button id="nav-health" class="nav-tab" onclick="switchSection('health')"><span class="nav-num">02</span> Egészség</button>
+          <button id="nav-home-kitchen" class="nav-tab" onclick="switchSection('kitchen')"><span class="nav-num">03</span> Konyha &amp; Kert</button>
+          <button id="nav-admin" class="nav-tab" onclick="switchSection('admin')"><span class="nav-num">04</span> Ügyintézés</button>
+          <button id="nav-safety" class="nav-tab" onclick="switchSection('safety')"><span class="nav-num">05</span> Csalásszűrő</button>
+          <button id="nav-leisure" class="nav-tab" onclick="switchSection('leisure')"><span class="nav-num">06</span> Család &amp; Utazás</button>
+          <button id="nav-simulator" class="nav-tab" onclick="switchSection('simulator')"><span class="nav-num">07</span> Gyakorló &amp; Élő AI</button>
+          <button id="nav-realtools" class="nav-tab" onclick="switchSection('realtools')"><span class="nav-num">08</span> Készülék &amp; Puska</button>
         </div>
       </nav>
     </header>
@@ -619,75 +1149,98 @@ body.mobile-preview-active .action-row > .btn {
 
     <main class="container section-stack">
 
-      <!-- Személyre szabott üdvözlő és felolvasó sáv -->
+      <!-- Csendes, barátságos kontextus sáv -->
       <div class="welcome-bar no-print">
         <div>
-          <div id="welcome-banner-title" style="font-weight:700;">
-            Jó napot kívánok! Itt semmit sem tud elrontani vagy véletlenül megrendelni.
+          <div id="welcome-banner-title" class="welcome-title">
+            Jó napot kívánok! Itt nyugodtan gyakorolhat — semmit sem tud elrontani vagy véletlenül megrendelni.
           </div>
-          <div id="welcome-banner-sub" style="font-size:0.82rem;color:var(--text-muted);">
+          <div id="welcome-banner-sub" class="welcome-sub">
             A példák jelenleg <strong>Budapest</strong> környékére és <strong>Android okostelefonra</strong> vannak hangolva.
           </div>
         </div>
         <div class="action-row">
-          <button class="btn" onclick="toggleSettingsDrawer()">📍 Város / Készülék módosítása</button>
-          <button id="btn-read-current" class="btn btn-secondary" onclick="readCurrentSectionAloud()">
-            <span id="read-btn-label">🔊 Oldal felolvasása</span>
+          <button class="btn btn-compact" onclick="toggleSettingsDrawer()">Város / Készülék</button>
+          <button id="btn-read-current" class="btn btn-compact btn-secondary" onclick="readCurrentSectionAloud()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span id="read-btn-label">Felolvasás</span>
           </button>
         </div>
       </div>
 
       <!-- 1. KEZDŐLAP ÉS HELYI MAGYAR PÉLDÁK -->
       <section id="sec-home" class="app-section">
-        <div class="card card-highlight">
-          <span class="badge">1. fejezet • Alapok és Helyi Magyar Tudástár</span>
-          <h2>Mi az a Mesterséges Intelligencia (AI), és hogyan segít a magyar hétköznapokban?</h2>
-          <p>
-            Képzeljen el egy <strong>végtelenül türelmes, udvarias könyvtárost vagy segítőkész szomszédot</strong>, aki a nap 24 órájában ráér, kiválóan tud magyarul, ismeri a hazai szokásokat, sosem siettet, és nem néz furcsán, ha valamit háromszor kérdezünk meg tőle.
+        <div class="section-header">
+          <span class="section-eyebrow">01 · Alapok és helyi tudástár</span>
+          <h2>Mi az a Mesterséges Intelligencia, és hogyan segít a hétköznapokban?</h2>
+          <p class="lead-text">
+            Képzeljen el egy <strong>végtelenül türelmes, udvarias könyvtárost vagy segítőkész szomszédot</strong>, aki a nap 24 órájában ráér, kiválóan tud magyarul, ismeri a hazai szokásokat, sosem siettet, és akkor sem néz furcsán, ha valamit háromszor kérdezünk meg tőle.
           </p>
+        </div>
 
-          <h3>🇭🇺 Az Ön településére szabott azonnali példák</h3>
-          <div id="local-city-cards" class="grid-3"></div>
+        <h3 class="subsection-title">Az Ön településére szabott példák</h3>
+        <div id="local-city-cards" class="grid-3"></div>
 
-          <h3 style="margin-top:1.5rem;">📚 Érintse meg a kívánt mindennapi témakört:</h3>
-          <div class="grid-3">
-            <button class="btn" style="justify-content:flex-start;text-align:left;padding:0.9rem;" onclick="switchSection('health')">🩺 2. Egészség és EESZT Leletek</button>
-            <button class="btn" style="justify-content:flex-start;text-align:left;padding:0.9rem;" onclick="switchSection('kitchen')">🍲 3. Konyha, Kert és Otthon</button>
-            <button class="btn" style="justify-content:flex-start;text-align:left;padding:0.9rem;" onclick="switchSection('admin')">✉️ 4. Magyar Ügyintézés (MVM)</button>
-            <button class="btn" style="justify-content:flex-start;text-align:left;padding:0.9rem;" onclick="switchSection('safety')">🛡️ 5. Csalásszűrő (Bank / Posta)</button>
-            <button class="btn" style="justify-content:flex-start;text-align:left;padding:0.9rem;" onclick="switchSection('leisure')">👨‍👩‍👧‍👦 6. Család, Mese &amp; 65+ Utazás</button>
-            <button class="btn btn-primary" style="justify-content:flex-start;text-align:left;padding:0.9rem;" onclick="switchSection('simulator')">💬 7. Gyakorló &amp; Élő AI Szoba</button>
+        <h3 class="subsection-title">Válasszon mindennapi témakört</h3>
+        <div class="grid-3">
+          <button class="topic-link-card" onclick="switchSection('health')">
+            <span>Egészség és EESZT leletek<span class="topic-meta">Orvosi szavak fordítása, vizitkérdések</span></span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <button class="topic-link-card" onclick="switchSection('kitchen')">
+            <span>Konyha, kert és otthon<span class="topic-meta">Receptvarázsló a hűtő tartalmából</span></span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <button class="topic-link-card" onclick="switchSection('admin')">
+            <span>Magyar ügyintézés<span class="topic-meta">MVM, önkormányzat, hivatalos levelek</span></span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <button class="topic-link-card" onclick="switchSection('safety')">
+            <span>Csalásszűrő gyakorló<span class="topic-meta">Hamis posta, banki SMS felismerése</span></span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <button class="topic-link-card" onclick="switchSection('leisure')">
+            <span>Család, mese és 65+ utazás<span class="topic-meta">Unoka-mesegyár, díjmentes kirándulás</span></span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <button class="topic-link-card topic-featured" onclick="switchSection('simulator')">
+            <span>Gyakorló és Élő AI szoba<span class="topic-meta">Próbálja ki itt, biztonságban</span></span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="grid-2 rules-grid">
+          <div class="rule-card">
+            <h3>A jó kérdezés 3 aranyszabálya</h3>
+            <ol>
+              <li><strong>Írjon teljes mondatokban</strong>, mintha egy segítőkész ismerősnek írna.</li>
+              <li><strong>Mondja el a saját élethelyzetét</strong> (pl. „Két főre főzök, a férjem cukorbeteg”).</li>
+              <li><strong>Bátran kérdezzen vissza:</strong> „Magyarázd el egyszerűbben, orvosi szakszavak nélkül.”</li>
+            </ol>
           </div>
-
-          <div class="grid-2" style="margin-top:1.25rem;">
-            <div class="card">
-              <h3>🌟 A jó kérdezés 3 aranyszabálya</h3>
-              <ol>
-                <li><strong>Írjon teljes mondatokban</strong>, mintha egy segítőkész ismerősnek írna!</li>
-                <li><strong>Mondja el a saját élethelyzetét</strong> (pl. „Két főre főzök, a férjem cukorbeteg”).</li>
-                <li><strong>Bátran kérdezzen vissza:</strong> „Magyarázd el egyszerűbben, orvosi szakszavak nélkül!”</li>
-              </ol>
-            </div>
-            <div class="card">
-              <h3>🛑 A 3 biztonsági fék Magyarországon</h3>
-              <ul>
-                <li><strong>Soha ne adjon meg titkos adatot:</strong> TAJ-számot, bankkártyaszámot, Ügyfélkapu+ vagy netbanki jelszót!</li>
-                <li><strong>Nem helyettesíti a háziorvost:</strong> az EESZT leletet segít megérteni, de a kezelést az orvos dönti el.</li>
-                <li><strong>Ellenőrizze a hivatalos adatokat:</strong> MÁV menetrendet vagy kormányablakos határidőt mindig ellenőrizzen.</li>
-              </ul>
-            </div>
+          <div class="rule-card rule-card-warn">
+            <h3>A 3 biztonsági szabály Magyarországon</h3>
+            <ul>
+              <li><strong>Soha ne adjon meg titkos adatot:</strong> TAJ-számot, bankkártyaszámot, Ügyfélkapu+ vagy netbanki jelszót.</li>
+              <li><strong>Nem helyettesíti a háziorvost:</strong> az EESZT leletet segít megérteni, de a kezelést az orvos dönti el.</li>
+              <li><strong>Ellenőrizze a hivatalos adatokat:</strong> MÁV menetrendet vagy kormányablakos határidőt mindig ellenőrizzen.</li>
+            </ul>
           </div>
         </div>
       </section>
 
       <!-- 2. EGÉSZSÉG -->
       <section id="sec-health" class="app-section hidden">
-        <div class="card card-highlight">
-          <span class="badge">2. fejezet • Egészség, EESZT leletek és jóllét</span>
-          <h2>🩺 EESZT orvosi leletek értelmezése és kímélő torna</h2>
-          <div class="grid-3" style="margin-bottom:1rem;">
+        <div class="section-header">
+          <span class="section-eyebrow">02 · Egészség, EESZT leletek és jóllét</span>
+          <h2>EESZT orvosi leletek értelmezése és kímélő torna</h2>
+          <p class="lead-text">Állítsa össze az alábbi három mezővel a saját kérdését, majd próbálja ki azonnal a gyakorlóban vagy a ChatGPT-ben.</p>
+        </div>
+
+        <div class="builder-panel">
+          <div class="grid-3" style="margin-bottom:1.15rem;">
             <div>
-              <label for="health-topic"><strong>1. Miben kér segítséget?</strong></label>
+              <label class="field-label" for="health-topic">1. Miben kér segítséget?</label>
               <select id="health-topic" class="form-control" onchange="updateHealthBuilder()">
                 <option value="lelet">EESZT orvosi lelet szavainak elmagyarázása</option>
                 <option value="vizit">Kérdések összeírása az orvosi vizitre</option>
@@ -696,11 +1249,11 @@ body.mobile-preview-active .action-row > .btn {
               </select>
             </div>
             <div>
-              <label for="health-detail"><strong>2. Konkrét kifejezés vagy panasz:</strong></label>
+              <label class="field-label" for="health-detail">2. Konkrét kifejezés vagy panasz</label>
               <input id="health-detail" class="form-control" type="text" value="enyhe hypertonia, emelkedett LDL-koleszterin" oninput="updateHealthBuilder()" />
             </div>
             <div>
-              <label for="health-style"><strong>3. Hogyan válaszoljon?</strong></label>
+              <label class="field-label" for="health-style">3. Hogyan válaszoljon?</label>
               <select id="health-style" class="form-control" onchange="updateHealthBuilder()">
                 <option value="Nyugtató, közérthető magyar nyelven, pontokba szedve">Közérthetően, pontokba szedve</option>
                 <option value="Nagyon röviden, maximum 4 mondatban">Nagyon röviden (max. 4 mondat)</option>
@@ -708,23 +1261,29 @@ body.mobile-preview-active .action-row > .btn {
             </div>
           </div>
           <div class="prompt-preview">
-            <p id="health-generated-prompt" style="margin:0 0 0.75rem 0;font-weight:600;"></p>
+            <p id="health-generated-prompt" class="prompt-preview-text"></p>
             <div class="action-row">
-              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('health-generated-prompt').innerText)">▶ Kipróbálom itt (Szimulátor / Élő AI)</button>
-              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('health-generated-prompt').innerText)">🚀 Megnyitás ChatGPT-ben</button>
-              <button class="btn" onclick="copyText(document.getElementById('health-generated-prompt').innerText)">📋 Másolás</button>
+              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('health-generated-prompt').innerText)">Kipróbálom itt</button>
+              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('health-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
+              <button class="btn" onclick="copyText(document.getElementById('health-generated-prompt').innerText)">Másolás</button>
             </div>
           </div>
         </div>
-        <div id="health-templates-grid" class="grid-3" style="margin-top:1.25rem;"></div>
+
+        <h3 class="subsection-title">Kész mintakérdések</h3>
+        <div id="health-templates-grid" class="grid-3"></div>
       </section>
 
       <!-- 3. KONYHA ÉS KERT -->
       <section id="sec-kitchen" class="app-section hidden">
-        <div class="card card-highlight">
-          <span class="badge">3. fejezet • Konyha, Kert és Háztartás</span>
-          <h2>🍲 „Mi van a hűtőben?” Magyaros Receptvarázsló</h2>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.5rem;margin-bottom:1rem;">
+        <div class="section-header">
+          <span class="section-eyebrow">03 · Konyha, kert és háztartás</span>
+          <h2>„Mi van a hűtőben?” Magyaros receptvarázsló</h2>
+          <p class="lead-text">Jelölje ki az otthon található alapanyagokat, és kérjen gyors, házias receptjavaslatot.</p>
+        </div>
+
+        <div class="builder-panel">
+          <div class="ingredient-grid">
             <button class="btn btn-primary" onclick="toggleIngredient(this, 'krumpli')">✓ Krumpli</button>
             <button class="btn btn-primary" onclick="toggleIngredient(this, 'tejföl')">✓ Tejföl</button>
             <button class="btn btn-primary" onclick="toggleIngredient(this, 'tojás')">✓ Tojás</button>
@@ -734,9 +1293,9 @@ body.mobile-preview-active .action-row > .btn {
             <button class="btn" onclick="toggleIngredient(this, 'rizs')">Rizs</button>
             <button class="btn" onclick="toggleIngredient(this, 'túró')">Túró</button>
           </div>
-          <div class="grid-2" style="margin-bottom:1rem;">
+          <div class="grid-2" style="margin-bottom:1.15rem;">
             <div>
-              <label for="fridge-diet"><strong>Milyen legyen az étel?</strong></label>
+              <label class="field-label" for="fridge-diet">Milyen legyen az étel?</label>
               <select id="fridge-diet" class="form-control" onchange="updateFridgePrompt()">
                 <option value="egyszerű, házias magyaros, olcsó és 30 perc alatt elkészíthető">Házias, olcsó és gyors (30 perces)</option>
                 <option value="gyomorkímélő, kevés zsiradékkal készülő">Gyomorkímélő, könnyű</option>
@@ -744,7 +1303,7 @@ body.mobile-preview-active .action-row > .btn {
               </select>
             </div>
             <div>
-              <label for="fridge-portions"><strong>Hány személyre?</strong></label>
+              <label class="field-label" for="fridge-portions">Hány személyre?</label>
               <select id="fridge-portions" class="form-control" onchange="updateFridgePrompt()">
                 <option value="2 személyre">2 személyre</option>
                 <option value="1 személyre">1 személyre</option>
@@ -753,25 +1312,31 @@ body.mobile-preview-active .action-row > .btn {
             </div>
           </div>
           <div class="prompt-preview">
-            <p id="fridge-generated-prompt" style="margin:0 0 0.75rem 0;font-weight:600;"></p>
+            <p id="fridge-generated-prompt" class="prompt-preview-text"></p>
             <div class="action-row">
-              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('fridge-generated-prompt').innerText)">▶ Recept elkészítése</button>
-              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('fridge-generated-prompt').innerText)">🚀 Megnyitás ChatGPT-ben</button>
-              <button class="btn" onclick="copyText(document.getElementById('fridge-generated-prompt').innerText)">📋 Másolás</button>
+              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('fridge-generated-prompt').innerText)">Recept elkészítése</button>
+              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('fridge-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
+              <button class="btn" onclick="copyText(document.getElementById('fridge-generated-prompt').innerText)">Másolás</button>
             </div>
           </div>
         </div>
-        <div id="kitchen-templates-grid" class="grid-3" style="margin-top:1.25rem;"></div>
+
+        <h3 class="subsection-title">További konyhai és kerti minták</h3>
+        <div id="kitchen-templates-grid" class="grid-3"></div>
       </section>
 
       <!-- 4. ÜGYINTÉZÉS -->
       <section id="sec-admin" class="app-section hidden">
-        <div class="card card-highlight">
-          <span class="badge">4. fejezet • Hazai Ügyintézés (MVM, Önkormányzat, MÁK)</span>
-          <h2>✉️ Magyar Hivatalos Levélíró</h2>
-          <div class="grid-3" style="margin-bottom:1rem;">
+        <div class="section-header">
+          <span class="section-eyebrow">04 · Hazai ügyintézés (MVM, Önkormányzat, MÁK)</span>
+          <h2>Magyar hivatalos levélíró</h2>
+          <p class="lead-text">Válassza ki a címzettet és a hangnemet — az AI udvarias, pontos hivatalos fogalmazást készít Ön helyett.</p>
+        </div>
+
+        <div class="builder-panel">
+          <div class="grid-3" style="margin-bottom:1.15rem;">
             <div>
-              <label for="letter-type"><strong>1. Címzett:</strong></label>
+              <label class="field-label" for="letter-type">1. Címzett</label>
               <select id="letter-type" class="form-control" onchange="updateLetterBuilder()">
                 <option value="szamla">MVM Next / Vízművek számlareklamáció</option>
                 <option value="onkormanyzat">Helyi Önkormányzat</option>
@@ -780,65 +1345,77 @@ body.mobile-preview-active .action-row > .btn {
               </select>
             </div>
             <div>
-              <label for="letter-tone"><strong>2. Hangnem:</strong></label>
+              <label class="field-label" for="letter-tone">2. Hangnem</label>
               <select id="letter-tone" class="form-control" onchange="updateLetterBuilder()">
                 <option value="udvarias, de határozott és hivatalos magyar">Udvarias, de határozott</option>
                 <option value="melegszívű, szeretetteljes">Melegszívű, családias</option>
               </select>
             </div>
             <div>
-              <label for="letter-note"><strong>3. Mi történt röviden?</strong></label>
+              <label class="field-label" for="letter-note">3. Mi történt röviden?</label>
               <input id="letter-note" class="form-control" type="text" value="A szokásos havi 8.000 Ft helyett 42.000 Ft-os számla érkezett." oninput="updateLetterBuilder()" />
             </div>
           </div>
           <div class="prompt-preview">
-            <p id="letter-generated-prompt" style="margin:0 0 0.75rem 0;font-weight:600;"></p>
+            <p id="letter-generated-prompt" class="prompt-preview-text"></p>
             <div class="action-row">
-              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('letter-generated-prompt').innerText)">▶ Levél megíratása</button>
-              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('letter-generated-prompt').innerText)">🚀 Megnyitás ChatGPT-ben</button>
-              <button class="btn" onclick="copyText(document.getElementById('letter-generated-prompt').innerText)">📋 Másolás</button>
+              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('letter-generated-prompt').innerText)">Levél megíratása</button>
+              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('letter-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
+              <button class="btn" onclick="copyText(document.getElementById('letter-generated-prompt').innerText)">Másolás</button>
             </div>
           </div>
         </div>
-        <div id="admin-templates-grid" class="grid-3" style="margin-top:1.25rem;"></div>
+
+        <h3 class="subsection-title">Gyakori ügyintézési minták</h3>
+        <div id="admin-templates-grid" class="grid-3"></div>
       </section>
 
       <!-- 5. CSALÁSSZŰRŐ -->
       <section id="sec-safety" class="app-section hidden">
-        <div class="card card-highlight">
-          <span class="badge">5. fejezet • Hazai Csalásszűrő (Magyar Posta, MVM, OTP/MBH)</span>
-          <h2>🛡️ Interaktív Magyar Csalás-Detektív</h2>
-          <div id="scam-tabs" class="action-row" style="margin-bottom:1rem;"></div>
+        <div class="section-header">
+          <span class="section-eyebrow">05 · Hazai csalásszűrő (Magyar Posta, MVM, Bank)</span>
+          <h2>Interaktív csalás-detektív gyakorló</h2>
+          <p class="lead-text">Olvassa el az alábbi tipikus magyarországi üzeneteket, és döntse el, melyik valódi és melyik adathalász átverés.</p>
+        </div>
+
+        <div class="builder-panel">
+          <div id="scam-tabs" class="action-row" style="margin-bottom:1.15rem;"></div>
           <div class="prompt-preview">
-            <div id="scam-sender" style="font-size:0.8rem;font-weight:700;color:var(--text-muted);"></div>
-            <p id="scam-message" style="font-size:1.05rem;font-weight:600;"></p>
+            <div id="scam-sender" style="font-size:0.84rem;font-weight:700;color:var(--text-muted);margin-bottom:0.4rem;"></div>
+            <p id="scam-message" style="font-size:1.05rem;font-weight:600;margin-bottom:1rem;"></p>
             <div class="action-row">
-              <button class="btn btn-danger" onclick="answerScamQuiz('scam')">🚨 Ez CSALÁS!</button>
-              <button class="btn btn-success" onclick="answerScamQuiz('safe')">✅ Valódi, biztonságos</button>
-              <button class="btn" onclick="analyzeScamInSimulator()">🤖 Elemzés a Gyakorlóban / Élő AI-ban</button>
+              <button class="btn btn-danger" onclick="answerScamQuiz('scam')">Ez csalás</button>
+              <button class="btn btn-success" onclick="answerScamQuiz('safe')">Valódi, biztonságos</button>
+              <button class="btn" onclick="analyzeScamInSimulator()">Elemzés a Gyakorlóban</button>
             </div>
-            <div id="scam-explanation" class="card hidden" style="margin-top:1rem;"></div>
+            <div id="scam-explanation" class="scam-feedback hidden"></div>
           </div>
         </div>
-        <div id="safety-templates-grid" class="grid-3" style="margin-top:1.25rem;"></div>
+
+        <h3 class="subsection-title">Biztonsági ellenőrző minták</h3>
+        <div id="safety-templates-grid" class="grid-3"></div>
       </section>
 
       <!-- 6. CSALÁD ÉS MESE -->
       <section id="sec-leisure" class="app-section hidden">
-        <div class="card card-highlight">
-          <span class="badge">6. fejezet • Szabadidő, Unoka-Mesegyár és 65+ Utazás</span>
-          <h2>📖 Interaktív „Unoka-Mesegyár”</h2>
-          <div class="grid-3" style="margin-bottom:1rem;">
+        <div class="section-header">
+          <span class="section-eyebrow">06 · Szabadidő, unoka-mesegyár és 65+ utazás</span>
+          <h2>Személyre szabott unoka-mesegyár</h2>
+          <p class="lead-text">Írja be unokája nevét és kedvenc játékát, és készítsen saját esti mesét néhány másodperc alatt.</p>
+        </div>
+
+        <div class="builder-panel">
+          <div class="grid-3" style="margin-bottom:1.15rem;">
             <div>
-              <label for="story-name"><strong>1. Unoka neve és kora:</strong></label>
+              <label class="field-label" for="story-name">1. Unoka neve és kora</label>
               <input id="story-name" class="form-control" type="text" value="Bence, 5 éves" oninput="updateStoryBuilder()" />
             </div>
             <div>
-              <label for="story-hero"><strong>2. Kedvenc állata / játéka:</strong></label>
+              <label class="field-label" for="story-hero">2. Kedvenc állata vagy játéka</label>
               <input id="story-hero" class="form-control" type="text" value="egy kis piros tűzoltóautó és egy kiskutya" oninput="updateStoryBuilder()" />
             </div>
             <div>
-              <label for="story-lesson"><strong>3. Mese tanulsága:</strong></label>
+              <label class="field-label" for="story-lesson">3. Mese tanulsága</label>
               <select id="story-lesson" class="form-control" onchange="updateStoryBuilder()">
                 <option value="a barátságról és segítségnyújtásról">Barátságról és segítségnyújtásról</option>
                 <option value="az esti fogmosásról és elalvásról">Esti fogmosásról és elalvásról</option>
@@ -846,79 +1423,91 @@ body.mobile-preview-active .action-row > .btn {
             </div>
           </div>
           <div class="prompt-preview">
-            <p id="story-generated-prompt" style="margin:0 0 0.75rem 0;font-weight:600;"></p>
+            <p id="story-generated-prompt" class="prompt-preview-text"></p>
             <div class="action-row">
-              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('story-generated-prompt').innerText)">▶ Mese megírása</button>
-              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('story-generated-prompt').innerText)">🚀 Megnyitás ChatGPT-ben</button>
-              <button class="btn" onclick="copyText(document.getElementById('story-generated-prompt').innerText)">📋 Másolás</button>
+              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('story-generated-prompt').innerText)">Mese megírása</button>
+              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('story-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
+              <button class="btn" onclick="copyText(document.getElementById('story-generated-prompt').innerText)">Másolás</button>
             </div>
           </div>
         </div>
-        <div id="leisure-templates-grid" class="grid-3" style="margin-top:1.25rem;"></div>
+
+        <h3 class="subsection-title">Szabadidős és utazási minták</h3>
+        <div id="leisure-templates-grid" class="grid-3"></div>
       </section>
 
       <!-- 7. GYAKORLÓ ÉS ÉLŐ AI SZOBA -->
       <section id="sec-simulator" class="app-section hidden">
-        <div class="card card-highlight">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
-            <div>
-              <span class="badge">7. fejezet • Gyakorló-Szimulátor + Valódi Élő AI</span>
-              <h2 style="margin:0.35rem 0;">💬 Beszélgetés az OkosTárssal</h2>
-            </div>
-            <div class="action-row">
-              <button class="btn btn-primary" onclick="toggleSettingsDrawer()">⚡ Valódi AI kulcs beállítása</button>
-              <button class="btn btn-secondary" onclick="resetSimulatorWithWelcome()">🔄 Új beszélgetés</button>
-            </div>
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">07 · Gyakorló-szimulátor és élő AI</span>
+            <h2 style="margin-bottom:0.2rem;">Beszélgetés az OkosTárssal</h2>
           </div>
+          <div class="action-row">
+            <button class="btn btn-compact btn-secondary" onclick="toggleSettingsDrawer()">Élő AI kulcs beállítása</button>
+            <button class="btn btn-compact" onclick="resetSimulatorWithWelcome()">Új beszélgetés</button>
+          </div>
+        </div>
 
-          <div class="grid-3" style="margin:1rem 0;">
-            <button class="btn" onclick="sendSimulatorPreset('health_lelet')">🩺 EESZT lelet lefordítása</button>
-            <button class="btn" onclick="sendSimulatorPreset('kitchen_recipe')">🍲 Krumplis recept</button>
-            <button class="btn" onclick="sendSimulatorPreset('admin_complaint')">✉️ MVM számlareklamáció</button>
-            <button class="btn" onclick="sendSimulatorPreset('safety_sms')">🛡️ Magyar Posta SMS ellenőrzése</button>
-            <button class="btn" onclick="sendSimulatorPreset('local_trip')">🚂 65+ kirándulás a városomból</button>
+        <div class="builder-panel">
+          <div class="preset-row" aria-label="Gyors próbakérdések">
+            <button class="btn" onclick="sendSimulatorPreset('health_lelet')">EESZT lelet lefordítása</button>
+            <button class="btn" onclick="sendSimulatorPreset('kitchen_recipe')">Krumplis recept</button>
+            <button class="btn" onclick="sendSimulatorPreset('admin_complaint')">MVM számlareklamáció</button>
+            <button class="btn" onclick="sendSimulatorPreset('safety_sms')">Magyar Posta SMS ellenőrzése</button>
+            <button class="btn" onclick="sendSimulatorPreset('local_trip')">65+ kirándulás a városomból</button>
           </div>
 
           <div id="sim-chat-log" class="chat-log" aria-live="polite"></div>
 
-          <div class="action-row" style="margin-top:0.85rem;">
-            <button class="btn btn-secondary" onclick="sendSimulatorFollowup('Kérlek, fogalmazd át még egyszerűbben, rövidebb mondatokkal!')">„Mondd még egyszerűbben!”</button>
-            <button class="btn btn-secondary" onclick="sendSimulatorFollowup('Írj még 3 konkrét gyakorlati tanácsot ehhez magyarországi viszonyokra!')">„Adj még 3 hazai jó tanácsot!”</button>
+          <div class="action-row" style="margin-top:0.9rem;">
+            <button class="btn btn-compact btn-secondary" onclick="sendSimulatorFollowup('Kérlek, fogalmazd át még egyszerűbben, rövidebb mondatokkal!')">„Mondd még egyszerűbben!”</button>
+            <button class="btn btn-compact btn-secondary" onclick="sendSimulatorFollowup('Írj még 3 konkrét gyakorlati tanácsot ehhez magyarországi viszonyokra!')">„Adj még 3 hazai tanácsot!”</button>
           </div>
 
-          <div style="margin-top:0.85rem;display:grid;gap:0.5rem;">
-            <textarea id="sim-user-input" class="form-control" rows="3" placeholder="Írja ide a kérdését magyarul, vagy bökjön a Diktálás gombra..."></textarea>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
-              <button id="btn-sim-voice" class="btn btn-secondary" onclick="startSimulatedOrRealVoice()">🎙️ Diktálás</button>
-              <button id="btn-sim-send" class="btn btn-primary" onclick="handleSimulatorSubmit()">Küldés ➤</button>
+          <div style="margin-top:0.9rem;display:grid;gap:0.6rem;">
+            <label class="field-label" for="sim-user-input" style="margin-bottom:0;">Az Ön kérdése</label>
+            <textarea id="sim-user-input" class="form-control" rows="3" placeholder="Írja ide a kérdését magyarul, vagy válassza a Diktálás gombot..."></textarea>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+              <button id="btn-sim-voice" class="btn btn-secondary" onclick="startSimulatedOrRealVoice()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                <span>Diktálás</span>
+              </button>
+              <button id="btn-sim-send" class="btn btn-primary" onclick="handleSimulatorSubmit()">
+                <span>Küldés</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
             </div>
           </div>
 
-          <div class="action-row" style="margin-top:0.75rem;">
-            <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('sim-user-input').value || lastUserQuestion)">🚀 Kérdés megnyitása valódi ChatGPT-ben</button>
-            <button class="btn" onclick="openExternalGemini(document.getElementById('sim-user-input').value || lastUserQuestion)">✨ Másolás és Google Gemini megnyitása</button>
+          <div class="action-row" style="margin-top:0.85rem;padding-top:0.85rem;border-top:1px solid var(--border);">
+            <button class="btn btn-compact btn-secondary" onclick="openExternalChatGPT(document.getElementById('sim-user-input').value || lastUserQuestion)">Megnyitás valódi ChatGPT-ben</button>
+            <button class="btn btn-compact" onclick="openExternalGemini(document.getElementById('sim-user-input').value || lastUserQuestion)">Másolás és Google Gemini megnyitása</button>
           </div>
         </div>
       </section>
 
       <!-- 8. KÉSZÜLÉKRE SZABOTT ÚTMUTATÓ ÉS PUSKA -->
       <section id="sec-realtools" class="app-section hidden">
-        <div class="card card-highlight">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
-            <div>
-              <span class="badge">8. fejezet • Saját Készülék Útmutató és Konyhai Puska</span>
-              <h2>📱 Hogyan használja a saját készülékén?</h2>
-            </div>
-            <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Oldal kinyomtatása „Puskának”</button>
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">08 · Saját készülék útmutató és nyomtatható puska</span>
+            <h2 style="margin-bottom:0.2rem;">Hogyan használja a saját készülékén?</h2>
+          </div>
+          <button class="btn btn-primary no-print" onclick="window.print()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Oldal nyomtatása</span>
+          </button>
+        </div>
+
+        <div class="builder-panel">
+          <div class="action-row no-print" style="margin-bottom:1.25rem;">
+            <button id="dev-tab-android" class="btn btn-primary" onclick="selectDeviceGuide('android')">Android telefon / tablet</button>
+            <button id="dev-tab-iphone" class="btn" onclick="selectDeviceGuide('iphone')">iPhone / iPad</button>
+            <button id="dev-tab-windows" class="btn" onclick="selectDeviceGuide('windows')">Windows számítógép</button>
           </div>
 
-          <div class="action-row no-print" style="margin:1rem 0;">
-            <button id="dev-tab-android" class="btn btn-primary" onclick="selectDeviceGuide('android')">📱 Android telefon / tablet</button>
-            <button id="dev-tab-iphone" class="btn" onclick="selectDeviceGuide('iphone')">🍏 iPhone / iPad</button>
-            <button id="dev-tab-windows" class="btn" onclick="selectDeviceGuide('windows')">💻 Windows Számítógép</button>
-          </div>
-
-          <div id="device-specific-guide" style="margin-top:1rem;"></div>
+          <div id="device-specific-guide"></div>
         </div>
       </section>
 
@@ -928,19 +1517,19 @@ body.mobile-preview-active .action-row > .btn {
     <nav id="mobile-bottom-nav" class="mobile-bottom-nav no-print" aria-label="Mobil alsó gyorsmenü">
       <div class="mobile-bottom-grid">
         <button id="mnav-home" class="mnav-btn active" onclick="switchSection('home')">
-          <span style="font-size:1.2rem;">🏠</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           <span>Alapok</span>
         </button>
         <button id="mnav-topics" class="mnav-btn" onclick="toggleMobileChapterDrawer()">
-          <span style="font-size:1.2rem;">📚</span>
-          <span>Témák (8)</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Témák</span>
         </button>
         <button id="mnav-simulator" class="mnav-btn" onclick="switchSection('simulator')">
-          <span style="font-size:1.2rem;">💬</span>
-          <span>AI Szoba</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Gyakorló</span>
         </button>
         <button id="mnav-realtools" class="mnav-btn" onclick="switchSection('realtools')">
-          <span style="font-size:1.2rem;">📱</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           <span>Puska</span>
         </button>
       </div>
@@ -948,7 +1537,7 @@ body.mobile-preview-active .action-row > .btn {
 
     <footer class="site-footer no-print">
       <div class="container">
-        OkosTárs 60+ • Mobilra és asztali gépre optimalizált, magyarországi élethelyzetekre lokalizált oktató és valódi AI segédlet
+        OkosTárs 60+ · Magyarországi élethelyzetekre szabott, világos és biztonságos AI-útmutató
       </div>
     </footer>
 
@@ -1033,28 +1622,28 @@ const HUNGARIAN_CITY_DATA = {
 const DEVICE_GUIDES = {
   android: {
     label: "Android telefon (Samsung, Xiaomi, Motorola)",
-    title: "📱 Útmutató Androidos okostelefonhoz és tablethez",
+    title: "Útmutató Androidos okostelefonhoz és tablethez",
     steps: [
-      "<strong>1. Megnyitás:</strong> Nyissa meg a telefonján a <strong>Chrome</strong> böngészőt (a színes kerek ikont), és írja be felülre: <code>gemini.google.com</code> vagy <code>chatgpt.com</code>. (A <strong>Play Áruházból</strong> az ingyenes <em>ChatGPT</em> vagy <em>Google Gemini</em> alkalmazást is letöltheti).",
-      "<strong>2. Hangalapú diktálás (gépelés helyett!):</strong> Amikor rábök a szövegmezőre és felugrik a telefon billentyűzete, a billentyűzet jobb felső sarkában (vagy a szóköz mellett) lát egy <strong>kis mikrofon 🎙️ ikont</strong>. Érintse meg, mondja el magyarul a kérdését, és a telefon leírja Ön helyett!",
-      "<strong>3. Fénykép küldése (pl. növényről vagy levélről):</strong> A szövegmező bal oldalán lévő <strong>„+” vagy Fényképezőgép 📷</strong> jelre bökve lefotózhat egy elromlott eszközt, egy növény levelét vagy egy hivatalos levelet."
+      "<strong>1. Megnyitás:</strong> Nyissa meg a telefonján a <strong>Chrome</strong> böngészőt, és írja be a címsorba: <code>gemini.google.com</code> vagy <code>chatgpt.com</code>. (A <strong>Play Áruházból</strong> az ingyenes <em>ChatGPT</em> vagy <em>Google Gemini</em> alkalmazást is letöltheti).",
+      "<strong>2. Hangalapú diktálás (gépelés helyett):</strong> Amikor rábök a szövegmezőre és felugrik a telefon billentyűzete, a billentyűzet jobb felső sarkában (vagy a szóköz mellett) lát egy <strong>kis mikrofon ikont</strong>. Érintse meg, mondja el magyarul a kérdését, és a telefon leírja Ön helyett.",
+      "<strong>3. Fénykép küldése (pl. növényről vagy levélről):</strong> A szövegmező bal oldalán lévő <strong>„+” vagy Fényképezőgép</strong> jelre bökve lefotózhat egy elromlott eszközt, egy növény levelét vagy egy hivatalos levelet."
     ]
   },
   iphone: {
     label: "iPhone / iPad",
-    title: "🍏 Útmutató iPhone telefonhoz és iPadhez",
+    title: "Útmutató iPhone telefonhoz és iPadhez",
     steps: [
-      "<strong>1. Megnyitás:</strong> Nyissa meg a <strong>Safari</strong> böngészőt (kék iránytű ikon), és írja be: <code>chatgpt.com</code> vagy <code>gemini.google.com</code>, vagy töltse le az <strong>App Store</strong>-ból a hivatalos <em>ChatGPT</em> alkalmazást.",
-      "<strong>2. Magyar diktálás iPhone-on:</strong> Amikor megjelenik a billentyűzet, a jobb alsó sarokban található <strong>mikrofon 🎙️ ikonra</strong> bökve azonnal diktálhat magyarul, így nem kell az apró betűket keresgélni.",
-      "<strong>3. Fotó csatolása:</strong> A szövegmező melletti <strong>„+”</strong> gombra bökve válassza a <em>Fénykép készítése</em> lehetőséget, és kérdezze meg az AI-t a lefotózott tárgyról vagy szövegről!"
+      "<strong>1. Megnyitás:</strong> Nyissa meg a <strong>Safari</strong> böngészőt, és írja be: <code>chatgpt.com</code> vagy <code>gemini.google.com</code>, vagy töltse le az <strong>App Store</strong>-ból a hivatalos <em>ChatGPT</em> alkalmazást.",
+      "<strong>2. Magyar diktálás iPhone-on:</strong> Amikor megjelenik a billentyűzet, a jobb alsó sarokban található <strong>mikrofon ikonra</strong> bökve azonnal diktálhat magyarul, így nem kell az apró betűket keresgélni.",
+      "<strong>3. Fotó csatolása:</strong> A szövegmező melletti <strong>„+”</strong> gombra bökve válassza a <em>Fénykép készítése</em> lehetőséget, és kérdezze meg az AI-t a lefotózott tárgyról vagy szövegről."
     ]
   },
   windows: {
     label: "Windows számítógép / laptop",
-    title: "💻 Útmutató asztali számítógéphez és laptophoz (Windows)",
+    title: "Útmutató asztali számítógéphez és laptophoz (Windows)",
     steps: [
       "<strong>1. Megnyitás:</strong> Indítsa el a szokásos böngészőjét (Google Chrome vagy Microsoft Edge), és írja be a címsorba: <code>gemini.google.com</code> vagy <code>chatgpt.com</code>.",
-      "<strong>2. Betűk nagyítása a számítógépen:</strong> Ha bármelyik weboldalon túl kicsik a betűk, tartsa lenyomva a billentyűzeten a bal alsó <strong>Ctrl</strong> gombot, és nyomja meg többször a <strong>+ (plusz)</strong> gombot!",
+      "<strong>2. Betűk nagyítása a számítógépen:</strong> Ha bármelyik weboldalon túl kicsik a betűk, tartsa lenyomva a billentyűzeten a bal alsó <strong>Ctrl</strong> gombot, és nyomja meg többször a <strong>+ (plusz)</strong> gombot.",
       "<strong>3. Szöveg bemásolása (pl. EESZT leletből vagy e-mailből):</strong> Jelölje ki a szöveget az egérrel, nyomja meg a <strong>Ctrl + C</strong> billentyűket (másolás), majd az AI szövegmezőjébe kattintva nyomja meg a <strong>Ctrl + V</strong> billentyűket (beillesztés)."
     ]
   }
@@ -1080,42 +1669,42 @@ const SCAM_CASES = [
   {
     id: 0,
     tabLabel: "1. Magyar Posta / Foxpost SMS",
-    sender: "SMS üzenet • Feladó: +36 20 981 4412",
+    sender: "SMS üzenet · Feladó: +36 20 981 4412",
     message: "„Magyar Posta: A HU-88412 szamu csomagja szallitasa cimhiba miatt megakadt. Kérjük, erősítse meg lakcímét és fizesse be a 640 Ft újraküldési díjat 12 órán belül itt: http://mposta-hu-csomag.top”",
     isScam: true,
-    explanation: "🚨 <strong>Helyes! Ez egy tipikus magyarországi adathalász CSALÁS.</strong><br/>• <strong>1. jel:</strong> Sürgetés („12 órán belül”).<br/>• <strong>2. jel:</strong> Pár száz forintos fizetést kér, de a hamis oldalon a bankkártya-adatait és netbanki belépését akarják ellopni.<br/>• <strong>3. jel:</strong> Hamis webcím (<code>mposta-hu-csomag.top</code> a hivatalos <code>posta.hu</code> helyett)."
+    explanation: "<strong>Ez egy tipikus magyarországi adathalász CSALÁS.</strong><br/>• <strong>1. jel:</strong> Sürgetés („12 órán belül”).<br/>• <strong>2. jel:</strong> Pár száz forintos fizetést kér, de a hamis oldalon a bankkártya-adatait és netbanki belépését akarják ellopni.<br/>• <strong>3. jel:</strong> Hamis webcím (<code>mposta-hu-csomag.top</code> a hivatalos <code>posta.hu</code> helyett)."
   },
   {
     id: 1,
     tabLabel: "2. „Szia Nagyi, új számom van”",
-    sender: "SMS / Viber üzenet • Ismeretlen magyar számról",
+    sender: "SMS / Viber üzenet · Ismeretlen magyar számról",
     message: "„Szia Nagyi! Leejtettem a telefonomat és betört a kijelzője, ez az új számom. Most azonnal ki kell fizetnem egy 185.000 Ft-os számlát, de a netbankom még nem működik az új készüléken. El tudnád utalni erre a számlaszámra? Holnap visszaadom!”",
     isScam: true,
-    explanation: "🚨 <strong>Pontosan! Ez az „unokázós” CSALÁS modern, üzenetes változata.</strong><br/>• <strong>Mit tegyen?</strong> Soha ne utaljon pénzt üzenet alapján! Hívja fel a gyerekét vagy unokáját a <strong>régi, megszokott telefonszámán</strong> ellenőrzésképpen."
+    explanation: "<strong>Ez az „unokázós” CSALÁS modern, üzenetes változata.</strong><br/>• <strong>Mit tegyen?</strong> Soha ne utaljon pénzt üzenet alapján! Hívja fel a gyerekét vagy unokáját a <strong>régi, megszokott telefonszámán</strong> ellenőrzésképpen."
   },
   {
     id: 2,
     tabLabel: "3. Hivatalos EESZT eRecept értesítő",
-    sender: "E-mail • Feladó: EESZT Tájékoztató (ne-valaszolj@eeszt.gov.hu)",
+    sender: "E-mail · Feladó: EESZT Tájékoztató (ne-valaszolj@eeszt.gov.hu)",
     message: "„Tisztelt Felhasználó! Tájékoztatjuk, hogy az Elektronikus Egészségügyi Szolgáltatási Térben (EESZT) új eRecept vagy egészségügyi dokumentum került rögzítésre. A receptet személyi igazolványával és TAJ-kártyájával bármely gyógyszertárban kiválthatja.”",
     isScam: false,
-    explanation: "✅ <strong>Ez egy VALÓDI, biztonságos hivatalos értesítés.</strong><br/>• Nem kér bankkártyaadatot, nem kér pénzt, és nem kéri, hogy gyanús linkre kattintva adja meg a jelszavát – csupán jelzi, hogy az orvos felírta a receptet a felhőbe."
+    explanation: "<strong>Ez egy VALÓDI, biztonságos hivatalos értesítés.</strong><br/>• Nem kér bankkártyaadatot, nem kér pénzt, és nem kéri, hogy gyanús linkre kattintva adja meg a jelszavát – csupán jelzi, hogy az orvos felírta a receptet a felhőbe."
   },
   {
     id: 3,
     tabLabel: "4. MVM / Rezsitámogatás visszatérítés",
-    sender: "E-mail • Feladó: MVM Ügyfélszolgálat (visszaterites@mvm-energiatamogatas.info)",
+    sender: "E-mail · Feladó: MVM Ügyfélszolgálat (visszaterites@mvm-energiatamogatas.info)",
     message: "„Tisztelt Ügyfelünk! Önnek 48.500 Ft túlfizetése keletkezett a földgázszámláján. A visszatérítés jóváírásához kattintson ide, válassza ki a bankját (OTP, MBH, Erste, K&H), és lépjen be netbanki azonosítójával és jelszavával!”",
     isScam: true,
-    explanation: "🚨 <strong>Veszélyes CSALÁS!</strong><br/>• Amikor pénzt utalnak vissza Önnek, ahhoz soha nem kell belépni a netbankba egy e-mailben kapott linken keresztül! Az MVM hivatalos oldala kizárólag az <code>mvmnext.hu</code>."
+    explanation: "<strong>Veszélyes CSALÁS.</strong><br/>• Amikor pénzt utalnak vissza Önnek, ahhoz soha nem kell belépni a netbankba egy e-mailben kapott linken keresztül! Az MVM hivatalos oldala kizárólag az <code>mvmnext.hu</code>."
   },
   {
     id: 4,
     tabLabel: "5. OTP / MBH banki fiókzárolás",
-    sender: "SMS • Feladó: BankInfo",
+    sender: "SMS · Feladó: BankInfo",
     message: "„Az Ön bankkártyáját biztonsági okokból felfüggesztettük. A zárolás azonnali feloldásához erősítse meg adatait: https://netbank-feloldas-hu.com”",
     isScam: true,
-    explanation: "🚨 <strong>100% CSALÁS!</strong><br/>• Egyetlen magyar bank sem küld SMS-ben olyan linket, ahol a netbanki belépési adatait és SMS-kódját kell megadnia a zárolás feloldásához."
+    explanation: "<strong>100% CSALÁS.</strong><br/>• Egyetlen magyar bank sem küld SMS-ben olyan linket, ahol a netbanki belépési adatait és SMS-kódját kell megadnia a zárolás feloldásához."
   }
 ];
 
@@ -1202,15 +1791,15 @@ async function testLiveAiConnection() {
   saveAiConfig();
   const fb = document.getElementById("ai-test-feedback");
   if (aiConfig.mode === "simulator" || !aiConfig.apiKey) {
-    fb.innerText = "ℹ️ Kérjük, válassza ki a Google Gemini vagy OpenAI módot, és illessze be az API-kulcsot!";
+    fb.innerText = "Kérjük, válassza ki a Google Gemini vagy OpenAI módot, és illessze be az API-kulcsot.";
     return;
   }
-  fb.innerText = "⏳ Kapcsolódás a valódi AI szerverhez...";
+  fb.innerText = "Kapcsolódás a valódi AI szerverhez...";
   try {
     const reply = await callLiveAiProvider("Írj egyetlen rövid, barátságos magyar mondatot: 'Az élő AI-kapcsolat sikeresen működik!'");
-    fb.innerHTML = `✅ Sikeres élő kapcsolat! Válasz: ${escapeHtml(reply)}`;
+    fb.innerHTML = `Sikeres élő kapcsolat. Válasz: ${escapeHtml(reply)}`;
   } catch (err) {
-    fb.innerHTML = `⚠️ Hiba vagy korlátozott hálózati elérés (${escapeHtml(err.message)}). A <strong>„🚀 ChatGPT”</strong> gombokkal kulcs nélkül is azonnal átküldheti bármelyik kérdését!`;
+    fb.innerHTML = `Hiba vagy korlátozott hálózati elérés (${escapeHtml(err.message)}). A <strong>„Megnyitás ChatGPT-ben”</strong> gombokkal kulcs nélkül is azonnal átküldheti bármelyik kérdését.`;
   }
 }
 
@@ -1221,10 +1810,10 @@ function applyLocalizationToUi() {
   const greetName = userProfile.name || "Kedves Látogató";
 
   document.getElementById("profile-summary-badge").innerText =
-    `📍 ${greetName} • ${info.city} • ${devInfo.label.split(" ")[0]} • ${hasLiveKey ? "⚡ Élő AI aktív" : "🛡️ Szimulátor + 1-kattintásos AI"}`;
+    `${greetName} · ${info.city} · ${devInfo.label.split(" ")[0]} · ${hasLiveKey ? "Élő AI aktív" : "Gyakorló mód"}`;
 
   document.getElementById("welcome-banner-title").innerText =
-    `Jó napot kívánok, ${greetName}! Itt semmit sem tud elrontani vagy véletlenül megrendelni.`;
+    `Jó napot kívánok, ${greetName}! Itt nyugodtan gyakorolhat — semmit sem tud elrontani vagy véletlenül megrendelni.`;
   document.getElementById("welcome-banner-sub").innerHTML =
     `A példák jelenleg <strong>${escapeHtml(info.city)}</strong> környékére és <strong>${escapeHtml(devInfo.label)}</strong> készülékre vannak hangolva.`;
 
@@ -1233,26 +1822,29 @@ function applyLocalizationToUi() {
   const p3 = `${info.city} lakosaként szeretnék a Kormányablakba időpontot foglalni a 1818-as ingyenes számon. Írd le lépésről lépésre a menetét és a szükséges iratokat!`;
 
   document.getElementById("local-city-cards").innerHTML = `
-    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.75rem;">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
       <div>
-        <h4 style="margin:0 0 0.4rem 0;">🚂 65+ Kirándulás innen: ${escapeHtml(info.city)}</h4>
-        <p style="font-size:0.85rem;margin:0;color:var(--text-muted);">${escapeHtml(info.transport)}. Ajánlott célpont: <strong>${escapeHtml(info.tripTarget)}</strong>.</p>
+        <span class="badge" style="margin-bottom:0.5rem;">65+ díjmentes utazás</span>
+        <h4>Kirándulás innen: ${escapeHtml(info.city)}</h4>
+        <p style="font-size:0.88rem;color:var(--text-muted);">${escapeHtml(info.transport)}. Ajánlott célpont: <strong>${escapeHtml(info.tripTarget)}</strong>.</p>
       </div>
-      <button class="btn btn-primary" onclick='openInSimulator(${JSON.stringify(p1)})'>▶ Útvonalterv kérése</button>
+      <button class="btn btn-primary" onclick='openInSimulator(${JSON.stringify(p1)})'>Útvonalterv kérése</button>
     </div>
-    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.75rem;">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
       <div>
-        <h4 style="margin:0 0 0.4rem 0;">♨️ TB-Gyógyfürdő a közelben</h4>
-        <p style="font-size:0.85rem;margin:0;color:var(--text-muted);">Ajánlott gyógyfürdők: <strong>${escapeHtml(info.bath)}</strong>.</p>
+        <span class="badge" style="margin-bottom:0.5rem;">Egészség és fürdő</span>
+        <h4>TB-gyógyfürdő a közelben</h4>
+        <p style="font-size:0.88rem;color:var(--text-muted);">Ajánlott gyógyfürdők: <strong>${escapeHtml(info.bath)}</strong>.</p>
       </div>
-      <button class="btn btn-primary" onclick='openInSimulator(${JSON.stringify(p2)})'>▶ TB-beutaló menete</button>
+      <button class="btn btn-secondary" onclick='openInSimulator(${JSON.stringify(p2)})'>TB-beutaló menete</button>
     </div>
-    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.75rem;">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
       <div>
-        <h4 style="margin:0 0 0.4rem 0;">🏛️ Kormányablak &amp; 1818</h4>
-        <p style="font-size:0.85rem;margin:0;color:var(--text-muted);">${escapeHtml(info.market)}.</p>
+        <span class="badge" style="margin-bottom:0.5rem;">Helyi ügyintézés</span>
+        <h4>Kormányablak és 1818</h4>
+        <p style="font-size:0.88rem;color:var(--text-muted);">${escapeHtml(info.market)}.</p>
       </div>
-      <button class="btn btn-primary" onclick='openInSimulator(${JSON.stringify(p3)})'>▶ Ügyintézési segédlet</button>
+      <button class="btn btn-secondary" onclick='openInSimulator(${JSON.stringify(p3)})'>Ügyintézési segédlet</button>
     </div>
   `;
 }
@@ -1266,8 +1858,8 @@ function selectDeviceGuide(devKey) {
   const container = document.getElementById("device-specific-guide");
   if (!container) return;
   container.innerHTML = `
-    <h3 style="margin-top:0;">${guide.title}</h3>
-    ${guide.steps.map((s) => `<div class="prompt-preview" style="margin-bottom:0.65rem;">${s}</div>`).join("")}
+    <h3>${guide.title}</h3>
+    ${guide.steps.map((s) => `<div class="guide-step">${s}</div>`).join("")}
   `;
 }
 
@@ -1498,7 +2090,7 @@ function switchSection(secKey) {
   Object.keys(navMap).forEach((k) => {
     const btn = document.getElementById(navMap[k]);
     if (!btn) return;
-    btn.className = k === secKey ? "btn btn-primary" : "btn";
+    btn.className = k === secKey ? "nav-tab active" : "nav-tab";
   });
 
   const bottomMap = {
@@ -1538,10 +2130,10 @@ function showToast(msg) {
   const banner = document.getElementById("toast-banner");
   document.getElementById("toast-text").innerText = msg;
   banner.classList.remove("hidden");
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => {
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
     banner.classList.add("hidden");
-  }, 3800);
+  }, 3600);
 }
 
 function copyText(text) {
@@ -1562,26 +2154,26 @@ function renderAllTemplateGrids() {
         (item, idx) => `
       <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
             <span class="badge">${escapeHtml(item.badge)}</span>
-            <span style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">${idx + 1}. minta</span>
+            <span style="font-size:0.78rem;color:var(--text-soft);font-weight:600;">${idx + 1}. minta</span>
           </div>
-          <h4 style="margin:0 0 0.75rem 0;font-size:1.05rem;">${escapeHtml(item.title)}</h4>
-          <p style="font-size:0.8rem;margin:0 0 0.5rem 0;color:var(--error);">
-            <strong>❌ Túl rövid kérdés:</strong> „${escapeHtml(item.badPrompt)}”
+          <h4>${escapeHtml(item.title)}</h4>
+          <p class="bad-prompt-note">
+            <strong>Túl rövid kérdés:</strong> „${escapeHtml(item.badPrompt)}”
           </p>
-          <div class="prompt-preview" style="font-size:0.85rem;margin-bottom:0.75rem;">
-            <strong>✅ Így kérdezze az AI-tól:</strong><br/>
+          <div class="prompt-preview" style="font-size:0.88rem;margin-bottom:0.75rem;padding:0.85rem 1rem;">
+            <strong>Így érdemes kérdezni:</strong><br/>
             „${escapeHtml(item.goodPrompt)}”
           </div>
-          <p style="font-size:0.8rem;color:var(--text-muted);margin:0;">
-            <strong>💡 Miért működik jól?</strong> ${escapeHtml(item.whyGood)}
+          <p class="why-good-note">
+            <strong>Miért működik jól?</strong> ${escapeHtml(item.whyGood)}
           </p>
         </div>
         <div class="action-row">
-          <button class="btn btn-primary" onclick='openInSimulator(${JSON.stringify(item.goodPrompt)})'>▶ Gyakorló / Élő AI</button>
-          <button class="btn btn-secondary" onclick='openExternalChatGPT(${JSON.stringify(item.goodPrompt)})'>🚀 ChatGPT</button>
-          <button class="btn" onclick='copyText(${JSON.stringify(item.goodPrompt)})'>📋 Másolás</button>
+          <button class="btn btn-compact btn-primary" onclick='openInSimulator(${JSON.stringify(item.goodPrompt)})'>Kipróbálás</button>
+          <button class="btn btn-compact btn-secondary" onclick='openExternalChatGPT(${JSON.stringify(item.goodPrompt)})'>ChatGPT</button>
+          <button class="btn btn-compact" onclick='copyText(${JSON.stringify(item.goodPrompt)})'>Másolás</button>
         </div>
       </div>
     `
@@ -1683,10 +2275,10 @@ function answerScamQuiz(choice) {
   const item = SCAM_CASES[activeScamIndex];
   const correct = (choice === "scam") === item.isScam;
   const exp = document.getElementById("scam-explanation");
-  exp.classList.remove("hidden");
+  exp.className = `scam-feedback ${correct ? "is-correct" : "is-caution"}`;
   exp.innerHTML = `
     <div style="font-weight:700;margin-bottom:0.4rem;">
-      ${correct ? "🎉 Kitűnő meglátás!" : "💡 Érdemes óvatosnak lenni! Nézzük meg, miért:"}
+      ${correct ? "Kitűnő meglátás!" : "Érdemes óvatosnak lenni — nézzük meg, miért:"}
     </div>
     <div>${item.explanation}</div>
   `;
@@ -1701,7 +2293,8 @@ function resetSimulatorWithWelcome() {
   const log = document.getElementById("sim-chat-log");
   log.innerHTML = `
     <div class="bubble-ai">
-      <strong>🤖 OkosTárs AI (${escapeHtml(getEffectiveCity())}):</strong> Jó napot kívánok, ${escapeHtml(userProfile.name)}! Itt biztonságban gyakorolhat, vagy ha megadott Gemini / OpenAI API-kulcsot, közvetlenül a valódi AI-val beszélgethet.
+      <span class="bubble-sender">OkosTárs (${escapeHtml(getEffectiveCity())})</span>
+      Jó napot kívánok, ${escapeHtml(userProfile.name)}! Itt biztonságban gyakorolhat, vagy ha megadott Gemini / OpenAI API-kulcsot, közvetlenül a valódi AI-val beszélgethet.
     </div>
   `;
 }
@@ -1749,11 +2342,11 @@ async function handleSimulatorSubmit() {
   aDiv.className = "bubble-ai";
 
   if (aiConfig.mode !== "simulator" && aiConfig.apiKey.trim().length > 8) {
-    aDiv.innerText = "⏳ Valódi AI válaszának lekérése...";
+    aDiv.innerText = "Valódi AI válaszának lekérése...";
     log.appendChild(aDiv);
     try {
       const liveText = await callLiveAiProvider(userText);
-      aDiv.innerHTML = `<strong>⚡ Valódi Élő AI válasza:</strong><br/>${escapeHtml(liveText).replace(/\n/g, "<br/>")}`;
+      aDiv.innerHTML = `<span class="bubble-sender">Valódi Élő AI</span>${escapeHtml(liveText).replace(/\n/g, "<br/>")}`;
     } catch (err) {
       aDiv.innerHTML = generateResponseHtml(userText);
     }
@@ -1768,24 +2361,24 @@ function generateResponseHtml(q) {
   const lower = q.toLowerCase();
   const info = getCityInfo();
   if (lower.includes("egyszerűbben") || lower.includes("rövidebb")) {
-    return `<strong>🤖 OkosTárs AI válasza:</strong><br/>1. Nincs ok az ijedtségre, minden lépést saját tempóban végezhet.<br/>2. A hivatalos vagy orvosi ügyekben egyeztessen a helyi szakemberrel (${escapeHtml(info.city)}).<br/>3. Bármikor kérdezhet újra!`;
+    return `<span class="bubble-sender">OkosTárs</span>1. Nincs ok az ijedtségre, minden lépést saját tempóban végezhet.<br/>2. A hivatalos vagy orvosi ügyekben egyeztessen a helyi szakemberrel (${escapeHtml(info.city)}).<br/>3. Bármikor kérdezhet újra.`;
   }
   if (lower.includes("lelet") || lower.includes("eeszt") || lower.includes("hypertonia") || lower.includes("koleszterin")) {
-    return `<strong>🤖 OkosTárs AI válasza (${escapeHtml(info.city)}):</strong><br/>• <strong>Enyhe hypertonia:</strong> enyhén magas vérnyomást jelent.<br/>• <strong>Emelkedett LDL-koleszterin:</strong> a vérzsír egyik fajtája, amelynél érdemes kevesebb zsíros ételt és több zöldséget fogyasztani.<br/>• <strong>Gonarthrosis:</strong> a térdízületi porc természetes kopása.<br/><em>Javasolt kérdés a háziorvoshoz: „Kiírható-e TB-támogatott fürdőkezelés (${escapeHtml(info.bath)})?”</em>`;
+    return `<span class="bubble-sender">OkosTárs (${escapeHtml(info.city)})</span>• <strong>Enyhe hypertonia:</strong> enyhén magas vérnyomást jelent.<br/>• <strong>Emelkedett LDL-koleszterin:</strong> a vérzsír egyik fajtája, amelynél érdemes kevesebb zsíros ételt és több zöldséget fogyasztani.<br/>• <strong>Gonarthrosis:</strong> a térdízületi porc természetes kopása.<br/><em>Javasolt kérdés a háziorvoshoz: „Kiírható-e TB-támogatott fürdőkezelés (${escapeHtml(info.bath)})?”</em>`;
   }
   if (lower.includes("kirándul") || lower.includes("máv") || lower.includes("fürdő")) {
-    return `<strong>🤖 OkosTárs AI válasza (${escapeHtml(info.city)}):</strong><br/>• <strong>65+ díjmentes közlekedés:</strong> ${escapeHtml(info.transport)}.<br/>• <strong>Ajánlott úti cél:</strong> ${escapeHtml(info.tripTarget)}.<br/>• <strong>Gyógyfürdő a közelben:</strong> ${escapeHtml(info.bath)}.`;
+    return `<span class="bubble-sender">OkosTárs (${escapeHtml(info.city)})</span>• <strong>65+ díjmentes közlekedés:</strong> ${escapeHtml(info.transport)}.<br/>• <strong>Ajánlott úti cél:</strong> ${escapeHtml(info.tripTarget)}.<br/>• <strong>Gyógyfürdő a közelben:</strong> ${escapeHtml(info.bath)}.`;
   }
   if (lower.includes("krumpli") || lower.includes("recept") || lower.includes("tejföl")) {
-    return "<strong>🤖 OkosTárs AI válasza:</strong><br/><strong>Tejfölös-hagymás tepsis burgonya (2 főre, 25 perc):</strong><br/>1. 4 közepes krumplit karikázzon fel, és sós vízben főzze elő 8 percig.<br/>2. A hagymát pirítsa üvegesre kevés magyar pirospaprikával, majd keverje el 1 pohár tejföllel és 2 felvert tojással.<br/>3. Forgassa össze a krumplival, és 15 perc alatt süsse aranybarnára!";
+    return `<span class="bubble-sender">OkosTárs</span><strong>Tejfölös-hagymás tepsis burgonya (2 főre, 25 perc):</strong><br/>1. 4 közepes krumplit karikázzon fel, és sós vízben főzze elő 8 percig.<br/>2. A hagymát pirítsa üvegesre kevés magyar pirospaprikával, majd keverje el 1 pohár tejföllel és 2 felvert tojással.<br/>3. Forgassa össze a krumplival, és 15 perc alatt süsse aranybarnára!`;
   }
   if (lower.includes("számla") || lower.includes("mvm") || lower.includes("levél") || lower.includes("reklam")) {
-    return `<strong>🤖 OkosTárs AI válasza:</strong><br/><strong>Tárgy: Számlakifogás és felülvizsgálati kérelem</strong><br/>Tisztelt Ügyfélszolgálat! Alulírott ${escapeHtml(userProfile.name)} (${escapeHtml(info.city)}) kérem a részemre kiállított 42.000 Ft-os számla tételes felülvizsgálatát, mivel szokásos havi fogyasztásunk 8.000 Ft körül alakul. Kérem a mérőállás ellenőrzését és kamatmentes részletfizetés biztosítását. Tisztelettel: ${escapeHtml(userProfile.name)}`;
+    return `<span class="bubble-sender">OkosTárs</span><strong>Tárgy: Számlakifogás és felülvizsgálati kérelem</strong><br/>Tisztelt Ügyfélszolgálat! Alulírott ${escapeHtml(userProfile.name)} (${escapeHtml(info.city)}) kérem a részemre kiállított 42.000 Ft-os számla tételes felülvizsgálatát, mivel szokásos havi fogyasztásunk 8.000 Ft körül alakul. Kérem a mérőállás ellenőrzését és kamatmentes részletfizetés biztosítását. Tisztelettel: ${escapeHtml(userProfile.name)}`;
   }
   if (lower.includes("csalás") || lower.includes("sms") || lower.includes("posta")) {
-    return "<strong>🤖 OkosTárs AI válasza:</strong><br/>🚨 <strong>VIGYÁZAT, EZ CSALÁS!</strong> A Magyar Posta hivatalos oldala a <code>posta.hu</code>, soha nem küld <code>.top</code> végződésű linket. A csalók a 640 Ft-os fizetés ürügyén a bankkártya-adatait szeretnék megszerezni.";
+    return `<span class="bubble-sender">OkosTárs</span><strong>VIGYÁZAT, EZ CSALÁS.</strong> A Magyar Posta hivatalos oldala a <code>posta.hu</code>, soha nem küld <code>.top</code> végződésű linket. A csalók a 640 Ft-os fizetés ürügyén a bankkártya-adatait szeretnék megszerezni.`;
   }
-  return `<strong>🤖 OkosTárs AI válasza (${escapeHtml(info.city)}):</strong><br/>Köszönöm a kérdését, ${escapeHtml(userProfile.name)}! A lenti <strong>„🚀 Kérdés megnyitása valódi ChatGPT-ben”</strong> gombbal ezt a kérdést egyetlen kattintással megnyithatja az élő ChatGPT-ben is!`;
+  return `<span class="bubble-sender">OkosTárs (${escapeHtml(info.city)})</span>Köszönöm a kérdését, ${escapeHtml(userProfile.name)}! A lenti <strong>„Megnyitás valódi ChatGPT-ben”</strong> gombbal ezt a kérdést egyetlen kattintással megnyithatja az élő ChatGPT-ben is.`;
 }
 
 let isReadingPage = false;
@@ -1797,7 +2390,7 @@ function readCurrentSectionAloud() {
   if (isReadingPage) {
     window.speechSynthesis.cancel();
     isReadingPage = false;
-    document.getElementById("read-btn-label").innerText = "🔊 Oldal felolvasása";
+    document.getElementById("read-btn-label").innerText = "Felolvasás";
     return;
   }
   const visibleSec = Array.from(document.querySelectorAll(".app-section")).find((s) => !s.classList.contains("hidden"));
@@ -1807,10 +2400,10 @@ function readCurrentSectionAloud() {
   utter.rate = 0.95;
   utter.onend = () => {
     isReadingPage = false;
-    document.getElementById("read-btn-label").innerText = "🔊 Oldal felolvasása";
+    document.getElementById("read-btn-label").innerText = "Felolvasás";
   };
   isReadingPage = true;
-  document.getElementById("read-btn-label").innerText = "⏹️ Felolvasás megállítása";
+  document.getElementById("read-btn-label").innerText = "Megállítás";
   window.speechSynthesis.speak(utter);
 }
 
@@ -1850,6 +2443,7 @@ function runVoiceDemo(input) {
 
 window.addEventListener("DOMContentLoaded", initApp);
 
-</script>
+
+  </script>
 </body>
 </html>
