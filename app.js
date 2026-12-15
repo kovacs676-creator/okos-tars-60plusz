@@ -265,9 +265,11 @@ function applyLocalizationToUi() {
 
   document.getElementById("profile-summary-badge").innerText =
     `${greetName} · ${info.city} · ${devInfo.label.split(" ")[0]} · ${hasLiveKey ? "Élő AI aktív" : "Gyakorló mód"}`;
+  const mBadge = document.getElementById("mobile-profile-badge");
+  if (mBadge) mBadge.innerText = `${info.city} · ${devInfo.label.split(" ")[0]}`;
 
   document.getElementById("welcome-banner-title").innerText =
-    `Jó napot kívánok, ${greetName}! Itt nyugodtan gyakorolhat — semmit sem tud elrontani vagy véletlenül megrendelni.`;
+    `Jó napot kívánok, ${greetName}! Itt nyugodtan gyakorolhat — semmit sem tud elrontani.`;
   document.getElementById("welcome-banner-sub").innerHTML =
     `A példák jelenleg <strong>${escapeHtml(info.city)}</strong> környékére és <strong>${escapeHtml(devInfo.label)}</strong> készülékre vannak hangolva.`;
 
@@ -276,27 +278,30 @@ function applyLocalizationToUi() {
   const p3 = `${info.city} lakosaként szeretnék a Kormányablakba időpontot foglalni a 1818-as ingyenes számon. Írd le lépésről lépésre a menetét és a szükséges iratokat!`;
 
   document.getElementById("local-city-cards").innerHTML = `
-    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
+    <div class="handbook-row">
+      <div class="handbook-num" aria-hidden="true">01</div>
       <div>
-        <span class="badge" style="margin-bottom:0.5rem;">65+ díjmentes utazás</span>
+        <span class="handbook-tag">65+ díjmentes utazás</span>
         <h4>Kirándulás innen: ${escapeHtml(info.city)}</h4>
-        <p style="font-size:0.88rem;color:var(--text-muted);">${escapeHtml(info.transport)}. Ajánlott célpont: <strong>${escapeHtml(info.tripTarget)}</strong>.</p>
+        <p class="handbook-desc">${escapeHtml(info.transport)}. Ajánlott célpont: <strong>${escapeHtml(info.tripTarget)}</strong>.</p>
       </div>
       <button class="btn btn-primary" onclick='openInSimulator(${JSON.stringify(p1)})'>Útvonalterv kérése</button>
     </div>
-    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
+    <div class="handbook-row">
+      <div class="handbook-num" aria-hidden="true">02</div>
       <div>
-        <span class="badge" style="margin-bottom:0.5rem;">Egészség és fürdő</span>
+        <span class="handbook-tag">Egészség és gyógyfürdő</span>
         <h4>TB-gyógyfürdő a közelben</h4>
-        <p style="font-size:0.88rem;color:var(--text-muted);">Ajánlott gyógyfürdők: <strong>${escapeHtml(info.bath)}</strong>.</p>
+        <p class="handbook-desc">Ajánlott gyógyfürdők: <strong>${escapeHtml(info.bath)}</strong>.</p>
       </div>
       <button class="btn btn-secondary" onclick='openInSimulator(${JSON.stringify(p2)})'>TB-beutaló menete</button>
     </div>
-    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
+    <div class="handbook-row">
+      <div class="handbook-num" aria-hidden="true">03</div>
       <div>
-        <span class="badge" style="margin-bottom:0.5rem;">Helyi ügyintézés</span>
+        <span class="handbook-tag">Helyi ügyintézés</span>
         <h4>Kormányablak és 1818</h4>
-        <p style="font-size:0.88rem;color:var(--text-muted);">${escapeHtml(info.market)}.</p>
+        <p class="handbook-desc">${escapeHtml(info.market)}.</p>
       </div>
       <button class="btn btn-secondary" onclick='openInSimulator(${JSON.stringify(p3)})'>Ügyintézési segédlet</button>
     </div>
@@ -544,7 +549,7 @@ function switchSection(secKey) {
   Object.keys(navMap).forEach((k) => {
     const btn = document.getElementById(navMap[k]);
     if (!btn) return;
-    btn.className = k === secKey ? "nav-tab active" : "nav-tab";
+    btn.className = k === secKey ? "toc-item active" : "toc-item";
   });
 
   const bottomMap = {
@@ -567,10 +572,8 @@ function setFontSize(size) {
   htmlEl.classList.remove("font-normal", "font-large", "font-xlarge");
   htmlEl.classList.add("font-" + size);
 
-  ["normal", "large", "xlarge"].forEach((s) => {
-    const btn = document.getElementById("btn-font-" + s);
-    if (!btn) return;
-    btn.className = s === size ? "btn btn-compact btn-primary" : "btn btn-compact";
+  document.querySelectorAll("[data-font]").forEach((btn) => {
+    btn.className = btn.getAttribute("data-font") === size ? "btn btn-compact btn-primary" : "btn btn-compact";
   });
 }
 
@@ -606,17 +609,17 @@ function renderAllTemplateGrids() {
     container.innerHTML = templates[cat]
       .map(
         (item, idx) => `
-      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
+      <div class="template-entry">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
-            <span class="badge">${escapeHtml(item.badge)}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+            <span class="meta-tag">${escapeHtml(item.badge)}</span>
             <span style="font-size:0.78rem;color:var(--text-soft);font-weight:600;">${idx + 1}. minta</span>
           </div>
           <h4>${escapeHtml(item.title)}</h4>
           <p class="bad-prompt-note">
             <strong>Túl rövid kérdés:</strong> „${escapeHtml(item.badPrompt)}”
           </p>
-          <div class="prompt-preview" style="font-size:0.88rem;margin-bottom:0.75rem;padding:0.85rem 1rem;">
+          <div class="prompt-preview" style="font-size:0.88rem;margin-bottom:0.7rem;padding:0.85rem 1rem;">
             <strong>Így érdemes kérdezni:</strong><br/>
             „${escapeHtml(item.goodPrompt)}”
           </div>

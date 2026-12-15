@@ -3,520 +3,563 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>OkosTárs 60+ – Magyar AI Útmutató és Gyakorló</title>
-  <meta name="description" content="Világos, átlátható, magyar viszonyokra (EESZT, MVM, MÁV 65+, hazai városok) szabott mesterséges intelligencia útmutató, gyakorló és élő AI-segéd 60 év felettieknek." />
+  <title>OkosTárs 60+ – Magyar AI Kézikönyv és Gyakorló</title>
+  <meta name="description" content="Nyitott kézikönyv formátumú, világos és barátságos magyar mesterséges intelligencia útmutató (EESZT, MVM, MÁV 65+, hazai városok) 60 év felettieknek." />
   <link rel="stylesheet" href="index.css" />
 </head>
 <body>
 
   <div id="app-shell">
+    <div class="book-layout">
 
-    <header class="site-header no-print">
-      <div class="container header-top">
-        <button class="brand-btn" onclick="switchSection('home')" title="Kezdőlap">
-          <span class="brand-badge" aria-hidden="true">60+</span>
-          <span class="brand-text">
-            <h1>OkosTárs 60+</h1>
-            <p id="profile-summary-badge">Budapest · Android · Gyakorló mód</p>
-          </span>
-        </button>
-
-        <div class="toolbar" role="toolbar" aria-label="Olvasási és személyre szabási eszközök">
-          <div class="font-segment" role="group" aria-label="Betűméret">
-            <button id="btn-font-normal" class="btn btn-compact" onclick="setFontSize('normal')" title="Normál betűméret">A</button>
-            <button id="btn-font-large" class="btn btn-compact btn-primary" onclick="setFontSize('large')" title="Nagy betűméret">A+</button>
-            <button id="btn-font-xlarge" class="btn btn-compact" onclick="setFontSize('xlarge')" title="Extra nagy betűméret">A++</button>
+      <!-- BAL OLDALSÁV: KÖNYVJELZŐS TARTALOMJEGYZÉK (ASZTALI NÉZET) -->
+      <aside class="book-sidebar no-print" aria-label="Kézikönyv tartalomjegyzék">
+        <div>
+          <div class="sidebar-brand">
+            <button class="brand-btn" onclick="switchSection('home')" title="Kezdőlap">
+              <span class="brand-mark" aria-hidden="true">60+</span>
+              <span>
+                <span class="brand-title" style="display:block;">OkosTárs 60+</span>
+                <span id="profile-summary-badge" class="brand-sub" style="display:block;">Budapest · Android · Gyakorló mód</span>
+              </span>
+            </button>
           </div>
-          <button id="btn-contrast" class="btn btn-compact btn-secondary" onclick="toggleHighContrast()" aria-label="Kontraszt mód" title="Erős kontraszt">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
-            <span class="contrast-label">Kontraszt</span>
-          </button>
-          <button id="btn-mobile-preview" class="btn btn-compact btn-secondary desktop-preview-btn" onclick="toggleMobilePreviewMode()">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            <span id="mobile-preview-label">Mobil nézet</span>
-          </button>
-          <button id="btn-toggle-settings" class="btn btn-compact btn-primary" onclick="toggleSettingsDrawer()">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>Beállítások</span>
-          </button>
-        </div>
-      </div>
 
-      <!-- Mobilos Lenyíló Témaválasztó -->
-      <div id="mobile-chapter-drawer" class="mobile-chapter-drawer hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:0.9rem;">Fejezetek kiválasztása</strong>
-          <button class="btn btn-compact" onclick="toggleMobileChapterDrawer()">Bezárás</button>
+          <div class="toc-heading">Tartalomjegyzék</div>
+          <nav class="sidebar-nav" aria-label="Fejezetek">
+            <button id="nav-home" class="toc-item active" onclick="switchSection('home')"><span class="toc-roman">I.</span> Alapok és helyi példák</button>
+            <button id="nav-health" class="toc-item" onclick="switchSection('health')"><span class="toc-roman">II.</span> Egészség és EESZT</button>
+            <button id="nav-home-kitchen" class="toc-item" onclick="switchSection('kitchen')"><span class="toc-roman">III.</span> Konyha és kert</button>
+            <button id="nav-admin" class="toc-item" onclick="switchSection('admin')"><span class="toc-roman">IV.</span> Magyar ügyintézés</button>
+            <button id="nav-safety" class="toc-item" onclick="switchSection('safety')"><span class="toc-roman">V.</span> Csalásszűrő</button>
+            <button id="nav-leisure" class="toc-item" onclick="switchSection('leisure')"><span class="toc-roman">VI.</span> Család és 65+ utazás</button>
+            <button id="nav-simulator" class="toc-item" onclick="switchSection('simulator')"><span class="toc-roman">VII.</span> Gyakorló és Élő AI</button>
+            <button id="nav-realtools" class="toc-item" onclick="switchSection('realtools')"><span class="toc-roman">VIII.</span> Készülék és puska</button>
+          </nav>
         </div>
-        <div class="mobile-chapter-grid">
-          <button class="btn" onclick="switchSection('home')">1. Alapok</button>
-          <button class="btn" onclick="switchSection('health')">2. Egészség</button>
-          <button class="btn" onclick="switchSection('kitchen')">3. Konyha &amp; Kert</button>
-          <button class="btn" onclick="switchSection('admin')">4. Ügyintézés</button>
-          <button class="btn" onclick="switchSection('safety')">5. Csalásszűrő</button>
-          <button class="btn" onclick="switchSection('leisure')">6. Család &amp; Mese</button>
-          <button class="btn btn-primary" onclick="switchSection('simulator')">7. Gyakorló</button>
-          <button class="btn" onclick="switchSection('realtools')">8. Készülék &amp; Puska</button>
-        </div>
-      </div>
 
-      <!-- Lehajtható Beállító Panel -->
-      <div id="settings-drawer" class="settings-drawer hidden">
-        <div class="container">
-          <div class="grid-2">
-            <div class="card">
-              <h3>1. Személyre szabás és helyi példák</h3>
-              <div style="display:grid;gap:0.8rem;">
-                <div>
-                  <label class="field-label" for="prof-name">Hogyan szólíthatjuk Önt?</label>
-                  <input id="prof-name" class="form-control" type="text" value="Kedves Látogató" placeholder="Pl. Éva néni, János bácsi, Kati" />
+        <div class="sidebar-tools" role="toolbar" aria-label="Olvasási eszközök">
+          <div class="sidebar-tools-row">
+            <div class="font-segment" role="group" aria-label="Betűméret">
+              <button id="btn-font-normal" data-font="normal" class="btn btn-compact" onclick="setFontSize('normal')" title="Normál betűméret">A</button>
+              <button id="btn-font-large" data-font="large" class="btn btn-compact btn-primary" onclick="setFontSize('large')" title="Nagy betűméret">A+</button>
+              <button id="btn-font-xlarge" data-font="xlarge" class="btn btn-compact" onclick="setFontSize('xlarge')" title="Extra nagy betűméret">A++</button>
+            </div>
+            <button id="btn-contrast" class="btn btn-compact btn-secondary" onclick="toggleHighContrast()" aria-label="Erős kontraszt" title="Erős kontraszt">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div class="sidebar-tools-row">
+            <button id="btn-toggle-settings" class="btn btn-compact btn-primary" style="flex:1;" onclick="toggleSettingsDrawer()">Beállítások</button>
+            <button id="btn-mobile-preview" class="btn btn-compact btn-secondary" onclick="toggleMobilePreviewMode()" title="Mobil előnézet">
+              <span id="mobile-preview-label">Mobil</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- JOBB OLDAL: MOBIL FEJLÉC + TÁGAS OLVASÓOLDAL -->
+      <div class="book-content-wrap">
+
+        <header class="mobile-header no-print">
+          <div class="mobile-header-top">
+            <button class="brand-btn" onclick="switchSection('home')" title="Kezdőlap">
+              <span class="brand-mark" aria-hidden="true">60+</span>
+              <span>
+                <span class="brand-title" style="display:block;">OkosTárs 60+</span>
+                <span id="mobile-profile-badge" class="brand-sub" style="display:block;">Budapest · Android</span>
+              </span>
+            </button>
+            <div class="mobile-toolbar" role="toolbar" aria-label="Mobil olvasási eszközök">
+              <div class="font-segment" role="group" aria-label="Betűméret mobilon">
+                <button data-font="normal" class="btn btn-compact" onclick="setFontSize('normal')" title="Normál betűméret">A</button>
+                <button data-font="large" class="btn btn-compact btn-primary" onclick="setFontSize('large')" title="Nagy betűméret">A+</button>
+                <button data-font="xlarge" class="btn btn-compact" onclick="setFontSize('xlarge')" title="Extra nagy betűméret">A++</button>
+              </div>
+              <button class="btn btn-compact btn-secondary" onclick="toggleHighContrast()" aria-label="Erős kontraszt mobilon" title="Erős kontraszt">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+              </button>
+              <button class="btn btn-compact btn-primary" onclick="toggleSettingsDrawer()">Beállítások</button>
+            </div>
+          </div>
+
+          <!-- Mobilos Lenyíló Témaválasztó -->
+          <div id="mobile-chapter-drawer" class="mobile-chapter-drawer hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-family:var(--font-serif);font-size:0.95rem;">Tartalomjegyzék</strong>
+              <button class="btn btn-compact" onclick="toggleMobileChapterDrawer()">Bezárás</button>
+            </div>
+            <div class="mobile-chapter-grid">
+              <button class="btn" onclick="switchSection('home')">I. Alapok</button>
+              <button class="btn" onclick="switchSection('health')">II. Egészség</button>
+              <button class="btn" onclick="switchSection('kitchen')">III. Konyha &amp; Kert</button>
+              <button class="btn" onclick="switchSection('admin')">IV. Ügyintézés</button>
+              <button class="btn" onclick="switchSection('safety')">V. Csalásszűrő</button>
+              <button class="btn" onclick="switchSection('leisure')">VI. Család &amp; Mese</button>
+              <button class="btn btn-primary" onclick="switchSection('simulator')">VII. Gyakorló</button>
+              <button class="btn" onclick="switchSection('realtools')">VIII. Puska</button>
+            </div>
+          </div>
+        </header>
+
+        <div id="toast-banner" class="toast hidden no-print" role="status" aria-live="polite">
+          <span id="toast-text">Sikeres művelet!</span>
+        </div>
+
+        <main class="reading-page">
+
+          <!-- Lehajtható Beállító Panel -->
+          <div id="settings-drawer" class="settings-drawer hidden no-print">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.9rem;">
+              <h3 style="margin:0;">Kézikönyv személyre szabása</h3>
+              <button class="btn btn-compact" onclick="toggleSettingsDrawer()">Bezárás</button>
+            </div>
+            <div class="grid-2">
+              <div class="settings-card">
+                <h4>1. Város és készülék</h4>
+                <div style="display:grid;gap:0.75rem;margin-top:0.65rem;">
+                  <div>
+                    <label class="field-label" for="prof-name">Hogyan szólíthatjuk Önt?</label>
+                    <input id="prof-name" class="form-control" type="text" value="Kedves Látogató" placeholder="Pl. Éva néni, János bácsi" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="prof-city">Város / Régió</label>
+                    <select id="prof-city" class="form-control" onchange="handleCityPresetChange()">
+                      <option value="Budapest">Budapest és környéke</option>
+                      <option value="Debrecen">Debrecen és Hajdú-Bihar</option>
+                      <option value="Szeged">Szeged és Csongrád-Csanád</option>
+                      <option value="Miskolc">Miskolc és Borsod</option>
+                      <option value="Pécs">Pécs és Baranya</option>
+                      <option value="Győr">Győr és Kisalföld</option>
+                      <option value="Székesfehérvár">Székesfehérvár és Fejér</option>
+                      <option value="Kecskemét">Kecskemét és Bács-Kiskun</option>
+                      <option value="Nyíregyháza">Nyíregyháza és Szabolcs</option>
+                      <option value="Szombathely">Szombathely és Vas</option>
+                      <option value="Veszprém">Veszprém és Balaton-felvidék</option>
+                      <option value="Eger">Eger és Heves</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="prof-custom-city">Vagy írja be saját települését</label>
+                    <input id="prof-custom-city" class="form-control" type="text" placeholder="Pl. Gödöllő, Gyula, Keszthely..." />
+                  </div>
+                  <div>
+                    <label class="field-label" for="prof-device">Használt készülék</label>
+                    <select id="prof-device" class="form-control">
+                      <option value="android">Android okostelefon (Samsung, Xiaomi)</option>
+                      <option value="iphone">iPhone / iPad</option>
+                      <option value="windows">Windows számítógép / laptop</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-primary" onclick="saveUserProfile()">Mentés és helyi példák frissítése</button>
                 </div>
-                <div>
-                  <label class="field-label" for="prof-city">Város / Régió</label>
-                  <select id="prof-city" class="form-control" onchange="handleCityPresetChange()">
-                    <option value="Budapest">Budapest és környéke</option>
-                    <option value="Debrecen">Debrecen és Hajdú-Bihar</option>
-                    <option value="Szeged">Szeged és Csongrád-Csanád</option>
-                    <option value="Miskolc">Miskolc és Borsod</option>
-                    <option value="Pécs">Pécs és Baranya</option>
-                    <option value="Győr">Győr és Kisalföld</option>
-                    <option value="Székesfehérvár">Székesfehérvár és Fejér</option>
-                    <option value="Kecskemét">Kecskemét és Bács-Kiskun</option>
-                    <option value="Nyíregyháza">Nyíregyháza és Szabolcs</option>
-                    <option value="Szombathely">Szombathely és Vas</option>
-                    <option value="Veszprém">Veszprém és Balaton-felvidék</option>
-                    <option value="Eger">Eger és Heves</option>
-                  </select>
+              </div>
+
+              <div class="settings-card">
+                <h4>2. Valódi élő AI-kapcsolat (opcionális)</h4>
+                <div style="display:grid;gap:0.75rem;margin-top:0.65rem;">
+                  <div>
+                    <label class="field-label" for="ai-mode-select">Működési mód a Gyakorlóban</label>
+                    <select id="ai-mode-select" class="form-control">
+                      <option value="simulator">Beépített Okos Szimulátor (ingyenes, kulcs nélkül)</option>
+                      <option value="gemini">Valódi Google Gemini AI (Gemini API-kulccsal)</option>
+                      <option value="openai">Valódi OpenAI ChatGPT (OpenAI API-kulccsal)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="ai-api-key">API-kulcs (csak a saját böngészőjében tárolódik)</label>
+                    <input id="ai-api-key" class="form-control" type="password" placeholder="AIzaSy... vagy sk-..." />
+                  </div>
+                  <div class="action-row">
+                    <button class="btn btn-primary" onclick="saveAiConfig()">Beállítás mentése</button>
+                    <button class="btn btn-secondary" onclick="testLiveAiConnection()">Kapcsolat tesztelése</button>
+                  </div>
+                  <div id="ai-test-feedback" style="font-size:0.84rem;font-weight:600;color:var(--text-muted);"></div>
+                  <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">
+                    <strong>API-kulcs nélkül is használható:</strong> minden mintánál ott a „Megnyitás ChatGPT-ben” gomb, amely egy érintéssel átviszi a kérdést az ingyenes ChatGPT-be.
+                  </p>
                 </div>
-                <div>
-                  <label class="field-label" for="prof-custom-city">Vagy írja be saját települését</label>
-                  <input id="prof-custom-city" class="form-control" type="text" placeholder="Pl. Gödöllő, Gyula, Keszthely..." />
-                </div>
-                <div>
-                  <label class="field-label" for="prof-device">Használt készülék</label>
-                  <select id="prof-device" class="form-control">
-                    <option value="android">Android okostelefon (Samsung, Xiaomi)</option>
-                    <option value="iphone">iPhone / iPad</option>
-                    <option value="windows">Windows számítógép / laptop</option>
-                  </select>
-                </div>
-                <button class="btn btn-primary" onclick="saveUserProfile()">Profil mentése és példák frissítése</button>
               </div>
             </div>
+          </div>
 
-            <div class="card">
-              <h3>2. Valódi élő AI-kapcsolat (opcionális)</h3>
-              <div style="display:grid;gap:0.8rem;">
-                <div>
-                  <label class="field-label" for="ai-mode-select">Működési mód a Gyakorlóban</label>
-                  <select id="ai-mode-select" class="form-control">
-                    <option value="simulator">Beépített Okos Szimulátor (ingyenes, kulcs nélkül)</option>
-                    <option value="gemini">Valódi Google Gemini AI (Gemini API-kulccsal)</option>
-                    <option value="openai">Valódi OpenAI ChatGPT (OpenAI API-kulccsal)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label" for="ai-api-key">API-kulcs (kizárólag a saját böngészőjében tárolódik)</label>
-                  <input id="ai-api-key" class="form-control" type="password" placeholder="AIzaSy... vagy sk-..." />
-                </div>
-                <div class="action-row">
-                  <button class="btn btn-primary" onclick="saveAiConfig()">Beállítás mentése</button>
-                  <button class="btn btn-secondary" onclick="testLiveAiConnection()">Kapcsolat tesztelése</button>
-                </div>
-                <div id="ai-test-feedback" style="font-size:0.84rem;font-weight:600;color:var(--text-muted);"></div>
-                <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">
-                  <strong>API-kulcs nélkül is használhat valódi AI-t:</strong> minden mintánál megtalálja a <strong>„Megnyitás ChatGPT-ben”</strong> gombot, amely egyetlen érintéssel átviszi a magyar kérdést az ingyenes ChatGPT-be.
+          <!-- Csendes olvasósáv (doboz nélkül) -->
+          <div class="reader-strip no-print">
+            <div>
+              <div id="welcome-banner-title" class="welcome-title">
+                Jó napot kívánok! Itt nyugodtan gyakorolhat — semmit sem tud elrontani.
+              </div>
+              <div id="welcome-banner-sub" class="welcome-sub">
+                A példák jelenleg <strong>Budapest</strong> környékére és <strong>Android okostelefonra</strong> vannak hangolva.
+              </div>
+            </div>
+            <div class="action-row">
+              <button class="btn btn-compact" onclick="toggleSettingsDrawer()">Város / Készülék</button>
+              <button id="btn-read-current" class="btn btn-compact btn-secondary" onclick="readCurrentSectionAloud()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span id="read-btn-label">Felolvasás</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- I. KEZDŐLAP ÉS HELYI MAGYAR PÉLDÁK -->
+          <section id="sec-home" class="app-section">
+            <div class="hero-spread">
+              <div>
+                <span class="chapter-label">I. fejezet · Bevezetés</span>
+                <h1 style="font-size:clamp(1.7rem, 2.8vw, 2.25rem);margin:0.25rem 0 0.85rem;">Mi az a Mesterséges Intelligencia, és hogyan segít a hétköznapokban?</h1>
+                <p class="lead-text">
+                  Képzeljen el egy <strong>végtelenül türelmes, udvarias könyvtárost vagy segítőkész szomszédot</strong>, aki a nap 24 órájában ráér, kiválóan tud magyarul, ismeri a hazai szokásokat, és akkor sem siettet, ha valamit háromszor kérdezünk meg tőle.
                 </p>
               </div>
+              <div>
+                <img class="book-illustration" src="assets/hero-handbook.jpg" alt="Mosolygós idős magyar házaspár teázás közben közösen néz meg egy tabletet a konyhaasztalnál" />
+              </div>
             </div>
-          </div>
-        </div>
+
+            <h2 class="subsection-title">Az Ön településére szabott példák</h2>
+            <div id="local-city-cards" class="handbook-list"></div>
+
+            <h2 class="subsection-title">Lapozzon bele a fejezetekbe</h2>
+            <div class="book-index-grid">
+              <button class="book-index-link" onclick="switchSection('health')">
+                <span>II. Egészség és EESZT leletek<span class="index-meta">Orvosi kifejezések fordítása, vizitkérdések</span></span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <button class="book-index-link" onclick="switchSection('kitchen')">
+                <span>III. Konyha, kert és otthon<span class="index-meta">Magyaros receptvarázsló a hűtő tartalmából</span></span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <button class="book-index-link" onclick="switchSection('admin')">
+                <span>IV. Magyar ügyintézés<span class="index-meta">MVM, önkormányzat, udvarias hivatalos levelek</span></span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <button class="book-index-link" onclick="switchSection('safety')">
+                <span>V. Csalásszűrő gyakorló<span class="index-meta">Hamis posta, banki SMS felismerése</span></span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <button class="book-index-link" onclick="switchSection('leisure')">
+                <span>VI. Család, mese és 65+ utazás<span class="index-meta">Unoka-mesegyár, díjmentes MÁV kirándulás</span></span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <button class="book-index-link index-featured" onclick="switchSection('simulator')">
+                <span>VII. Gyakorló és Élő AI szoba<span class="index-meta">Próbálja ki azonnal, biztonságban</span></span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+
+            <div class="notes-grid">
+              <div class="note-block">
+                <h3>A jó kérdezés 3 aranyszabálya</h3>
+                <ol>
+                  <li><strong>Írjon teljes mondatokban</strong>, mintha egy segítőkész ismerősnek írna.</li>
+                  <li><strong>Mondja el a saját élethelyzetét</strong> (pl. „Két főre főzök, a férjem cukorbeteg”).</li>
+                  <li><strong>Bátran kérdezzen vissza:</strong> „Magyarázd el egyszerűbben, orvosi szakszavak nélkül.”</li>
+                </ol>
+              </div>
+              <div class="note-block note-block-warn">
+                <h3>A 3 biztonsági fék Magyarországon</h3>
+                <ul>
+                  <li><strong>Soha ne adjon meg titkos adatot:</strong> TAJ-számot, bankkártyaszámot, Ügyfélkapu+ vagy netbanki jelszót.</li>
+                  <li><strong>Nem helyettesíti a háziorvost:</strong> az EESZT leletet segít megérteni, de a kezelést az orvos dönti el.</li>
+                  <li><strong>Ellenőrizze a hivatalos adatokat:</strong> MÁV menetrendet vagy kormányablakos határidőt mindig ellenőrizzen.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- II. EGÉSZSÉG -->
+          <section id="sec-health" class="app-section hidden">
+            <div class="section-header">
+              <span class="chapter-label">II. fejezet · Egészség, EESZT és jóllét</span>
+              <h2>EESZT orvosi leletek értelmezése és kímélő torna</h2>
+              <p class="lead-text">Állítsa össze az alábbi három mezővel a saját kérdését, majd próbálja ki azonnal a gyakorlóban vagy a ChatGPT-ben.</p>
+            </div>
+
+            <div class="workbench">
+              <div class="grid-3" style="margin-bottom:1.15rem;">
+                <div>
+                  <label class="field-label" for="health-topic">1. Miben kér segítséget?</label>
+                  <select id="health-topic" class="form-control" onchange="updateHealthBuilder()">
+                    <option value="lelet">EESZT orvosi lelet szavainak elmagyarázása</option>
+                    <option value="vizit">Kérdések összeírása az orvosi vizitre</option>
+                    <option value="torna">Ízületkímélő, széken ülve végezhető torna</option>
+                    <option value="etrend">Gyomorkímélő / diabéteszes magyaros étrend</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="health-detail">2. Konkrét kifejezés vagy panasz</label>
+                  <input id="health-detail" class="form-control" type="text" value="enyhe hypertonia, emelkedett LDL-koleszterin" oninput="updateHealthBuilder()" />
+                </div>
+                <div>
+                  <label class="field-label" for="health-style">3. Hogyan válaszoljon?</label>
+                  <select id="health-style" class="form-control" onchange="updateHealthBuilder()">
+                    <option value="Nyugtató, közérthető magyar nyelven, pontokba szedve">Közérthetően, pontokba szedve</option>
+                    <option value="Nagyon röviden, maximum 4 mondatban">Nagyon röviden (max. 4 mondat)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="prompt-preview">
+                <p id="health-generated-prompt" class="prompt-preview-text"></p>
+                <div class="action-row">
+                  <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('health-generated-prompt').innerText)">Kipróbálom itt</button>
+                  <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('health-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
+                  <button class="btn" onclick="copyText(document.getElementById('health-generated-prompt').innerText)">Másolás</button>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="subsection-title">Kész mintakérdések</h3>
+            <div id="health-templates-grid" class="template-list"></div>
+          </section>
+
+          <!-- III. KONYHA ÉS KERT -->
+          <section id="sec-kitchen" class="app-section hidden">
+            <div class="section-header">
+              <span class="chapter-label">III. fejezet · Konyha, kert és háztartás</span>
+              <h2>„Mi van a hűtőben?” Magyaros receptvarázsló</h2>
+              <p class="lead-text">Jelölje ki az otthon található alapanyagokat, és kérjen gyors, házias receptjavaslatot.</p>
+            </div>
+
+            <div class="workbench">
+              <div class="ingredient-grid">
+                <button class="btn btn-primary" onclick="toggleIngredient(this, 'krumpli')">✓ Krumpli</button>
+                <button class="btn btn-primary" onclick="toggleIngredient(this, 'tejföl')">✓ Tejföl</button>
+                <button class="btn btn-primary" onclick="toggleIngredient(this, 'tojás')">✓ Tojás</button>
+                <button class="btn btn-primary" onclick="toggleIngredient(this, 'vöröshagyma')">✓ Vöröshagyma</button>
+                <button class="btn" onclick="toggleIngredient(this, 'csirkemell')">Csirkemell</button>
+                <button class="btn" onclick="toggleIngredient(this, 'sárgarépa')">Sárgarépa</button>
+                <button class="btn" onclick="toggleIngredient(this, 'rizs')">Rizs</button>
+                <button class="btn" onclick="toggleIngredient(this, 'túró')">Túró</button>
+              </div>
+              <div class="grid-2" style="margin-bottom:1.15rem;">
+                <div>
+                  <label class="field-label" for="fridge-diet">Milyen legyen az étel?</label>
+                  <select id="fridge-diet" class="form-control" onchange="updateFridgePrompt()">
+                    <option value="egyszerű, házias magyaros, olcsó és 30 perc alatt elkészíthető">Házias, olcsó és gyors (30 perces)</option>
+                    <option value="gyomorkímélő, kevés zsiradékkal készülő">Gyomorkímélő, könnyű</option>
+                    <option value="cukorbetegek számára is biztonságos">Cukorbeteg-barát</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="fridge-portions">Hány személyre?</label>
+                  <select id="fridge-portions" class="form-control" onchange="updateFridgePrompt()">
+                    <option value="2 személyre">2 személyre</option>
+                    <option value="1 személyre">1 személyre</option>
+                    <option value="4 személyre">4 személyre</option>
+                  </select>
+                </div>
+              </div>
+              <div class="prompt-preview">
+                <p id="fridge-generated-prompt" class="prompt-preview-text"></p>
+                <div class="action-row">
+                  <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('fridge-generated-prompt').innerText)">Recept elkészítése</button>
+                  <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('fridge-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
+                  <button class="btn" onclick="copyText(document.getElementById('fridge-generated-prompt').innerText)">Másolás</button>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="subsection-title">További konyhai és kerti minták</h3>
+            <div id="kitchen-templates-grid" class="template-list"></div>
+          </section>
+
+          <!-- IV. ÜGYINTÉZÉS -->
+          <section id="sec-admin" class="app-section hidden">
+            <div class="section-header">
+              <span class="chapter-label">IV. fejezet · Hazai ügyintézés</span>
+              <h2>Magyar hivatalos levélíró (MVM, Önkormányzat)</h2>
+              <p class="lead-text">Válassza ki a címzettet és a hangnemet — az AI udvarias, pontos hivatalos fogalmazást készít Ön helyett.</p>
+            </div>
+
+            <div class="workbench">
+              <div class="grid-3" style="margin-bottom:1.15rem;">
+                <div>
+                  <label class="field-label" for="letter-type">1. Címzett</label>
+                  <select id="letter-type" class="form-control" onchange="updateLetterBuilder()">
+                    <option value="szamla">MVM Next / Vízművek számlareklamáció</option>
+                    <option value="onkormanyzat">Helyi Önkormányzat</option>
+                    <option value="garancia">Üzlet – Garanciális csere</option>
+                    <option value="koszonto">Családi születésnapi köszöntő</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="letter-tone">2. Hangnem</label>
+                  <select id="letter-tone" class="form-control" onchange="updateLetterBuilder()">
+                    <option value="udvarias, de határozott és hivatalos magyar">Udvarias, de határozott</option>
+                    <option value="melegszívű, szeretetteljes">Melegszívű, családias</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="letter-note">3. Mi történt röviden?</label>
+                  <input id="letter-note" class="form-control" type="text" value="A szokásos havi 8.000 Ft helyett 42.000 Ft-os számla érkezett." oninput="updateLetterBuilder()" />
+                </div>
+              </div>
+              <div class="prompt-preview">
+                <p id="letter-generated-prompt" class="prompt-preview-text"></p>
+                <div class="action-row">
+                  <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('letter-generated-prompt').innerText)">Levél megíratása</button>
+                  <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('letter-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
+                  <button class="btn" onclick="copyText(document.getElementById('letter-generated-prompt').innerText)">Másolás</button>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="subsection-title">Gyakori ügyintézési minták</h3>
+            <div id="admin-templates-grid" class="template-list"></div>
+          </section>
+
+          <!-- V. CSALÁSSZŰRŐ -->
+          <section id="sec-safety" class="app-section hidden">
+            <div class="section-header">
+              <span class="chapter-label">V. fejezet · Digitális biztonság</span>
+              <h2>Interaktív csalás-detektív gyakorló</h2>
+              <p class="lead-text">Olvassa el az alábbi tipikus magyarországi üzeneteket, és döntse el, melyik valódi és melyik adathalász átverés.</p>
+            </div>
+
+            <div class="workbench">
+              <div id="scam-tabs" class="action-row" style="margin-bottom:1.15rem;"></div>
+              <div class="prompt-preview">
+                <div id="scam-sender" style="font-size:0.84rem;font-weight:700;color:var(--text-muted);margin-bottom:0.4rem;"></div>
+                <p id="scam-message" style="font-size:1.05rem;font-weight:600;margin-bottom:1rem;"></p>
+                <div class="action-row">
+                  <button class="btn btn-danger" onclick="answerScamQuiz('scam')">Ez csalás</button>
+                  <button class="btn btn-success" onclick="answerScamQuiz('safe')">Valódi, biztonságos</button>
+                  <button class="btn" onclick="analyzeScamInSimulator()">Elemzés a Gyakorlóban</button>
+                </div>
+                <div id="scam-explanation" class="scam-feedback hidden"></div>
+              </div>
+            </div>
+
+            <h3 class="subsection-title">Biztonsági ellenőrző minták</h3>
+            <div id="safety-templates-grid" class="template-list"></div>
+          </section>
+
+          <!-- VI. CSALÁD ÉS MESE -->
+          <section id="sec-leisure" class="app-section hidden">
+            <div class="section-header">
+              <span class="chapter-label">VI. fejezet · Család, mese és 65+ utazás</span>
+              <h2>Személyre szabott unoka-mesegyár</h2>
+              <p class="lead-text">Írja be unokája nevét és kedvenc játékát, és készítsen saját esti mesét néhány másodperc alatt.</p>
+            </div>
+
+            <div class="workbench">
+              <div class="grid-3" style="margin-bottom:1.15rem;">
+                <div>
+                  <label class="field-label" for="story-name">1. Unoka neve és kora</label>
+                  <input id="story-name" class="form-control" type="text" value="Bence, 5 éves" oninput="updateStoryBuilder()" />
+                </div>
+                <div>
+                  <label class="field-label" for="story-hero">2. Kedvenc állata vagy játéka</label>
+                  <input id="story-hero" class="form-control" type="text" value="egy kis piros tűzoltóautó és egy kiskutya" oninput="updateStoryBuilder()" />
+                </div>
+                <div>
+                  <label class="field-label" for="story-lesson">3. Mese tanulsága</label>
+                  <select id="story-lesson" class="form-control" onchange="updateStoryBuilder()">
+                    <option value="a barátságról és segítségnyújtásról">Barátságról és segítségnyújtásról</option>
+                    <option value="az esti fogmosásról és elalvásról">Esti fogmosásról és elalvásról</option>
+                  </select>
+                </div>
+              </div>
+              <div class="prompt-preview">
+                <p id="story-generated-prompt" class="prompt-preview-text"></p>
+                <div class="action-row">
+                  <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('story-generated-prompt').innerText)">Mese megírása</button>
+                  <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('story-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
+                  <button class="btn" onclick="copyText(document.getElementById('story-generated-prompt').innerText)">Másolás</button>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="subsection-title">Szabadidős és utazási minták</h3>
+            <div id="leisure-templates-grid" class="template-list"></div>
+          </section>
+
+          <!-- VII. GYAKORLÓ ÉS ÉLŐ AI SZOBA -->
+          <section id="sec-simulator" class="app-section hidden">
+            <div class="section-header-row">
+              <div>
+                <span class="chapter-label">VII. fejezet · Gyakorló-szimulátor és élő AI</span>
+                <h2 style="margin-bottom:0.2rem;">Beszélgetés az OkosTárssal</h2>
+              </div>
+              <div class="action-row">
+                <button class="btn btn-compact btn-secondary" onclick="toggleSettingsDrawer()">Élő AI kulcs</button>
+                <button class="btn btn-compact" onclick="resetSimulatorWithWelcome()">Új beszélgetés</button>
+              </div>
+            </div>
+
+            <div class="workbench">
+              <div class="preset-row" aria-label="Gyors próbakérdések">
+                <button class="btn" onclick="sendSimulatorPreset('health_lelet')">EESZT lelet lefordítása</button>
+                <button class="btn" onclick="sendSimulatorPreset('kitchen_recipe')">Krumplis recept</button>
+                <button class="btn" onclick="sendSimulatorPreset('admin_complaint')">MVM számlareklamáció</button>
+                <button class="btn" onclick="sendSimulatorPreset('safety_sms')">Magyar Posta SMS ellenőrzése</button>
+                <button class="btn" onclick="sendSimulatorPreset('local_trip')">65+ kirándulás a városomból</button>
+              </div>
+
+              <div id="sim-chat-log" class="chat-log" aria-live="polite"></div>
+
+              <div class="action-row" style="margin-top:0.85rem;">
+                <button class="btn btn-compact btn-secondary" onclick="sendSimulatorFollowup('Kérlek, fogalmazd át még egyszerűbben, rövidebb mondatokkal!')">„Mondd még egyszerűbben!”</button>
+                <button class="btn btn-compact btn-secondary" onclick="sendSimulatorFollowup('Írj még 3 konkrét gyakorlati tanácsot ehhez magyarországi viszonyokra!')">„Adj még 3 hazai tanácsot!”</button>
+              </div>
+
+              <div style="margin-top:0.9rem;display:grid;gap:0.6rem;">
+                <label class="field-label" for="sim-user-input" style="margin-bottom:0;">Az Ön kérdése</label>
+                <textarea id="sim-user-input" class="form-control" rows="3" placeholder="Írja ide a kérdését magyarul, vagy válassza a Diktálás gombot..."></textarea>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+                  <button id="btn-sim-voice" class="btn btn-secondary" onclick="startSimulatedOrRealVoice()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    <span>Diktálás</span>
+                  </button>
+                  <button id="btn-sim-send" class="btn btn-primary" onclick="handleSimulatorSubmit()">
+                    <span>Küldés</span>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="action-row" style="margin-top:0.85rem;padding-top:0.85rem;border-top:1px solid var(--rule);">
+                <button class="btn btn-compact btn-secondary" onclick="openExternalChatGPT(document.getElementById('sim-user-input').value || lastUserQuestion)">Megnyitás valódi ChatGPT-ben</button>
+                <button class="btn btn-compact" onclick="openExternalGemini(document.getElementById('sim-user-input').value || lastUserQuestion)">Másolás és Google Gemini megnyitása</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIII. KÉSZÜLÉKRE SZABOTT ÚTMUTATÓ ÉS PUSKA -->
+          <section id="sec-realtools" class="app-section hidden">
+            <div class="spot-figure">
+              <div>
+                <span class="chapter-label">VIII. fejezet · Saját készülék és nyomtatható puska</span>
+                <h2 style="margin-bottom:0.5rem;">Hogyan használja a saját készülékén?</h2>
+                <p class="lead-text" style="margin-bottom:1rem;">Válassza ki az eszközét, és nyomtassa ki a rövid, nagybetűs emlékeztetőt az asztalára.</p>
+                <button class="btn btn-primary no-print" onclick="window.print()">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  <span>Kézikönyv-puska nyomtatása</span>
+                </button>
+              </div>
+              <div>
+                <img class="book-illustration" src="assets/guide-still-life.jpg" alt="Olvasószemüveg, csésze tea, muskátli és okostelefon egy világos faasztalon" />
+              </div>
+            </div>
+
+            <div class="workbench">
+              <div class="action-row no-print" style="margin-bottom:1.25rem;">
+                <button id="dev-tab-android" class="btn btn-primary" onclick="selectDeviceGuide('android')">Android telefon / tablet</button>
+                <button id="dev-tab-iphone" class="btn" onclick="selectDeviceGuide('iphone')">iPhone / iPad</button>
+                <button id="dev-tab-windows" class="btn" onclick="selectDeviceGuide('windows')">Windows számítógép</button>
+              </div>
+
+              <div id="device-specific-guide"></div>
+            </div>
+          </section>
+
+          <footer class="site-footer no-print">
+            OkosTárs 60+ · Magyarországi élethelyzetekre szabott, nyitott kézikönyv formátumú AI-útmutató
+          </footer>
+        </main>
       </div>
-
-      <!-- Asztali Főmenü (Editorial Tab Strip) -->
-      <nav class="nav-bar desktop-only-nav" aria-label="Főmenü">
-        <div class="container nav-list">
-          <button id="nav-home" class="nav-tab active" onclick="switchSection('home')"><span class="nav-num">01</span> Alapok</button>
-          <button id="nav-health" class="nav-tab" onclick="switchSection('health')"><span class="nav-num">02</span> Egészség</button>
-          <button id="nav-home-kitchen" class="nav-tab" onclick="switchSection('kitchen')"><span class="nav-num">03</span> Konyha &amp; Kert</button>
-          <button id="nav-admin" class="nav-tab" onclick="switchSection('admin')"><span class="nav-num">04</span> Ügyintézés</button>
-          <button id="nav-safety" class="nav-tab" onclick="switchSection('safety')"><span class="nav-num">05</span> Csalásszűrő</button>
-          <button id="nav-leisure" class="nav-tab" onclick="switchSection('leisure')"><span class="nav-num">06</span> Család &amp; Utazás</button>
-          <button id="nav-simulator" class="nav-tab" onclick="switchSection('simulator')"><span class="nav-num">07</span> Gyakorló &amp; Élő AI</button>
-          <button id="nav-realtools" class="nav-tab" onclick="switchSection('realtools')"><span class="nav-num">08</span> Készülék &amp; Puska</button>
-        </div>
-      </nav>
-    </header>
-
-    <div id="toast-banner" class="toast hidden no-print" role="status" aria-live="polite">
-      <span id="toast-text">Sikeres művelet!</span>
     </div>
-
-    <main class="container section-stack">
-
-      <!-- Csendes, barátságos kontextus sáv -->
-      <div class="welcome-bar no-print">
-        <div>
-          <div id="welcome-banner-title" class="welcome-title">
-            Jó napot kívánok! Itt nyugodtan gyakorolhat — semmit sem tud elrontani vagy véletlenül megrendelni.
-          </div>
-          <div id="welcome-banner-sub" class="welcome-sub">
-            A példák jelenleg <strong>Budapest</strong> környékére és <strong>Android okostelefonra</strong> vannak hangolva.
-          </div>
-        </div>
-        <div class="action-row">
-          <button class="btn btn-compact" onclick="toggleSettingsDrawer()">Város / Készülék</button>
-          <button id="btn-read-current" class="btn btn-compact btn-secondary" onclick="readCurrentSectionAloud()">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-            <span id="read-btn-label">Felolvasás</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 1. KEZDŐLAP ÉS HELYI MAGYAR PÉLDÁK -->
-      <section id="sec-home" class="app-section">
-        <div class="section-header">
-          <span class="section-eyebrow">01 · Alapok és helyi tudástár</span>
-          <h2>Mi az a Mesterséges Intelligencia, és hogyan segít a hétköznapokban?</h2>
-          <p class="lead-text">
-            Képzeljen el egy <strong>végtelenül türelmes, udvarias könyvtárost vagy segítőkész szomszédot</strong>, aki a nap 24 órájában ráér, kiválóan tud magyarul, ismeri a hazai szokásokat, sosem siettet, és akkor sem néz furcsán, ha valamit háromszor kérdezünk meg tőle.
-          </p>
-        </div>
-
-        <h3 class="subsection-title">Az Ön településére szabott példák</h3>
-        <div id="local-city-cards" class="grid-3"></div>
-
-        <h3 class="subsection-title">Válasszon mindennapi témakört</h3>
-        <div class="grid-3">
-          <button class="topic-link-card" onclick="switchSection('health')">
-            <span>Egészség és EESZT leletek<span class="topic-meta">Orvosi szavak fordítása, vizitkérdések</span></span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-          <button class="topic-link-card" onclick="switchSection('kitchen')">
-            <span>Konyha, kert és otthon<span class="topic-meta">Receptvarázsló a hűtő tartalmából</span></span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-          <button class="topic-link-card" onclick="switchSection('admin')">
-            <span>Magyar ügyintézés<span class="topic-meta">MVM, önkormányzat, hivatalos levelek</span></span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-          <button class="topic-link-card" onclick="switchSection('safety')">
-            <span>Csalásszűrő gyakorló<span class="topic-meta">Hamis posta, banki SMS felismerése</span></span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-          <button class="topic-link-card" onclick="switchSection('leisure')">
-            <span>Család, mese és 65+ utazás<span class="topic-meta">Unoka-mesegyár, díjmentes kirándulás</span></span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-          <button class="topic-link-card topic-featured" onclick="switchSection('simulator')">
-            <span>Gyakorló és Élő AI szoba<span class="topic-meta">Próbálja ki itt, biztonságban</span></span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-        </div>
-
-        <div class="grid-2 rules-grid">
-          <div class="rule-card">
-            <h3>A jó kérdezés 3 aranyszabálya</h3>
-            <ol>
-              <li><strong>Írjon teljes mondatokban</strong>, mintha egy segítőkész ismerősnek írna.</li>
-              <li><strong>Mondja el a saját élethelyzetét</strong> (pl. „Két főre főzök, a férjem cukorbeteg”).</li>
-              <li><strong>Bátran kérdezzen vissza:</strong> „Magyarázd el egyszerűbben, orvosi szakszavak nélkül.”</li>
-            </ol>
-          </div>
-          <div class="rule-card rule-card-warn">
-            <h3>A 3 biztonsági szabály Magyarországon</h3>
-            <ul>
-              <li><strong>Soha ne adjon meg titkos adatot:</strong> TAJ-számot, bankkártyaszámot, Ügyfélkapu+ vagy netbanki jelszót.</li>
-              <li><strong>Nem helyettesíti a háziorvost:</strong> az EESZT leletet segít megérteni, de a kezelést az orvos dönti el.</li>
-              <li><strong>Ellenőrizze a hivatalos adatokat:</strong> MÁV menetrendet vagy kormányablakos határidőt mindig ellenőrizzen.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. EGÉSZSÉG -->
-      <section id="sec-health" class="app-section hidden">
-        <div class="section-header">
-          <span class="section-eyebrow">02 · Egészség, EESZT leletek és jóllét</span>
-          <h2>EESZT orvosi leletek értelmezése és kímélő torna</h2>
-          <p class="lead-text">Állítsa össze az alábbi három mezővel a saját kérdését, majd próbálja ki azonnal a gyakorlóban vagy a ChatGPT-ben.</p>
-        </div>
-
-        <div class="builder-panel">
-          <div class="grid-3" style="margin-bottom:1.15rem;">
-            <div>
-              <label class="field-label" for="health-topic">1. Miben kér segítséget?</label>
-              <select id="health-topic" class="form-control" onchange="updateHealthBuilder()">
-                <option value="lelet">EESZT orvosi lelet szavainak elmagyarázása</option>
-                <option value="vizit">Kérdések összeírása az orvosi vizitre</option>
-                <option value="torna">Ízületkímélő, széken ülve végezhető torna</option>
-                <option value="etrend">Gyomorkímélő / diabéteszes magyaros étrend</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="health-detail">2. Konkrét kifejezés vagy panasz</label>
-              <input id="health-detail" class="form-control" type="text" value="enyhe hypertonia, emelkedett LDL-koleszterin" oninput="updateHealthBuilder()" />
-            </div>
-            <div>
-              <label class="field-label" for="health-style">3. Hogyan válaszoljon?</label>
-              <select id="health-style" class="form-control" onchange="updateHealthBuilder()">
-                <option value="Nyugtató, közérthető magyar nyelven, pontokba szedve">Közérthetően, pontokba szedve</option>
-                <option value="Nagyon röviden, maximum 4 mondatban">Nagyon röviden (max. 4 mondat)</option>
-              </select>
-            </div>
-          </div>
-          <div class="prompt-preview">
-            <p id="health-generated-prompt" class="prompt-preview-text"></p>
-            <div class="action-row">
-              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('health-generated-prompt').innerText)">Kipróbálom itt</button>
-              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('health-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
-              <button class="btn" onclick="copyText(document.getElementById('health-generated-prompt').innerText)">Másolás</button>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="subsection-title">Kész mintakérdések</h3>
-        <div id="health-templates-grid" class="grid-3"></div>
-      </section>
-
-      <!-- 3. KONYHA ÉS KERT -->
-      <section id="sec-kitchen" class="app-section hidden">
-        <div class="section-header">
-          <span class="section-eyebrow">03 · Konyha, kert és háztartás</span>
-          <h2>„Mi van a hűtőben?” Magyaros receptvarázsló</h2>
-          <p class="lead-text">Jelölje ki az otthon található alapanyagokat, és kérjen gyors, házias receptjavaslatot.</p>
-        </div>
-
-        <div class="builder-panel">
-          <div class="ingredient-grid">
-            <button class="btn btn-primary" onclick="toggleIngredient(this, 'krumpli')">✓ Krumpli</button>
-            <button class="btn btn-primary" onclick="toggleIngredient(this, 'tejföl')">✓ Tejföl</button>
-            <button class="btn btn-primary" onclick="toggleIngredient(this, 'tojás')">✓ Tojás</button>
-            <button class="btn btn-primary" onclick="toggleIngredient(this, 'vöröshagyma')">✓ Vöröshagyma</button>
-            <button class="btn" onclick="toggleIngredient(this, 'csirkemell')">Csirkemell</button>
-            <button class="btn" onclick="toggleIngredient(this, 'sárgarépa')">Sárgarépa</button>
-            <button class="btn" onclick="toggleIngredient(this, 'rizs')">Rizs</button>
-            <button class="btn" onclick="toggleIngredient(this, 'túró')">Túró</button>
-          </div>
-          <div class="grid-2" style="margin-bottom:1.15rem;">
-            <div>
-              <label class="field-label" for="fridge-diet">Milyen legyen az étel?</label>
-              <select id="fridge-diet" class="form-control" onchange="updateFridgePrompt()">
-                <option value="egyszerű, házias magyaros, olcsó és 30 perc alatt elkészíthető">Házias, olcsó és gyors (30 perces)</option>
-                <option value="gyomorkímélő, kevés zsiradékkal készülő">Gyomorkímélő, könnyű</option>
-                <option value="cukorbetegek számára is biztonságos">Cukorbeteg-barát</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="fridge-portions">Hány személyre?</label>
-              <select id="fridge-portions" class="form-control" onchange="updateFridgePrompt()">
-                <option value="2 személyre">2 személyre</option>
-                <option value="1 személyre">1 személyre</option>
-                <option value="4 személyre">4 személyre</option>
-              </select>
-            </div>
-          </div>
-          <div class="prompt-preview">
-            <p id="fridge-generated-prompt" class="prompt-preview-text"></p>
-            <div class="action-row">
-              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('fridge-generated-prompt').innerText)">Recept elkészítése</button>
-              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('fridge-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
-              <button class="btn" onclick="copyText(document.getElementById('fridge-generated-prompt').innerText)">Másolás</button>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="subsection-title">További konyhai és kerti minták</h3>
-        <div id="kitchen-templates-grid" class="grid-3"></div>
-      </section>
-
-      <!-- 4. ÜGYINTÉZÉS -->
-      <section id="sec-admin" class="app-section hidden">
-        <div class="section-header">
-          <span class="section-eyebrow">04 · Hazai ügyintézés (MVM, Önkormányzat, MÁK)</span>
-          <h2>Magyar hivatalos levélíró</h2>
-          <p class="lead-text">Válassza ki a címzettet és a hangnemet — az AI udvarias, pontos hivatalos fogalmazást készít Ön helyett.</p>
-        </div>
-
-        <div class="builder-panel">
-          <div class="grid-3" style="margin-bottom:1.15rem;">
-            <div>
-              <label class="field-label" for="letter-type">1. Címzett</label>
-              <select id="letter-type" class="form-control" onchange="updateLetterBuilder()">
-                <option value="szamla">MVM Next / Vízművek számlareklamáció</option>
-                <option value="onkormanyzat">Helyi Önkormányzat</option>
-                <option value="garancia">Üzlet – Garanciális csere</option>
-                <option value="koszonto">Családi születésnapi köszöntő</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="letter-tone">2. Hangnem</label>
-              <select id="letter-tone" class="form-control" onchange="updateLetterBuilder()">
-                <option value="udvarias, de határozott és hivatalos magyar">Udvarias, de határozott</option>
-                <option value="melegszívű, szeretetteljes">Melegszívű, családias</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="letter-note">3. Mi történt röviden?</label>
-              <input id="letter-note" class="form-control" type="text" value="A szokásos havi 8.000 Ft helyett 42.000 Ft-os számla érkezett." oninput="updateLetterBuilder()" />
-            </div>
-          </div>
-          <div class="prompt-preview">
-            <p id="letter-generated-prompt" class="prompt-preview-text"></p>
-            <div class="action-row">
-              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('letter-generated-prompt').innerText)">Levél megíratása</button>
-              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('letter-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
-              <button class="btn" onclick="copyText(document.getElementById('letter-generated-prompt').innerText)">Másolás</button>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="subsection-title">Gyakori ügyintézési minták</h3>
-        <div id="admin-templates-grid" class="grid-3"></div>
-      </section>
-
-      <!-- 5. CSALÁSSZŰRŐ -->
-      <section id="sec-safety" class="app-section hidden">
-        <div class="section-header">
-          <span class="section-eyebrow">05 · Hazai csalásszűrő (Magyar Posta, MVM, Bank)</span>
-          <h2>Interaktív csalás-detektív gyakorló</h2>
-          <p class="lead-text">Olvassa el az alábbi tipikus magyarországi üzeneteket, és döntse el, melyik valódi és melyik adathalász átverés.</p>
-        </div>
-
-        <div class="builder-panel">
-          <div id="scam-tabs" class="action-row" style="margin-bottom:1.15rem;"></div>
-          <div class="prompt-preview">
-            <div id="scam-sender" style="font-size:0.84rem;font-weight:700;color:var(--text-muted);margin-bottom:0.4rem;"></div>
-            <p id="scam-message" style="font-size:1.05rem;font-weight:600;margin-bottom:1rem;"></p>
-            <div class="action-row">
-              <button class="btn btn-danger" onclick="answerScamQuiz('scam')">Ez csalás</button>
-              <button class="btn btn-success" onclick="answerScamQuiz('safe')">Valódi, biztonságos</button>
-              <button class="btn" onclick="analyzeScamInSimulator()">Elemzés a Gyakorlóban</button>
-            </div>
-            <div id="scam-explanation" class="scam-feedback hidden"></div>
-          </div>
-        </div>
-
-        <h3 class="subsection-title">Biztonsági ellenőrző minták</h3>
-        <div id="safety-templates-grid" class="grid-3"></div>
-      </section>
-
-      <!-- 6. CSALÁD ÉS MESE -->
-      <section id="sec-leisure" class="app-section hidden">
-        <div class="section-header">
-          <span class="section-eyebrow">06 · Szabadidő, unoka-mesegyár és 65+ utazás</span>
-          <h2>Személyre szabott unoka-mesegyár</h2>
-          <p class="lead-text">Írja be unokája nevét és kedvenc játékát, és készítsen saját esti mesét néhány másodperc alatt.</p>
-        </div>
-
-        <div class="builder-panel">
-          <div class="grid-3" style="margin-bottom:1.15rem;">
-            <div>
-              <label class="field-label" for="story-name">1. Unoka neve és kora</label>
-              <input id="story-name" class="form-control" type="text" value="Bence, 5 éves" oninput="updateStoryBuilder()" />
-            </div>
-            <div>
-              <label class="field-label" for="story-hero">2. Kedvenc állata vagy játéka</label>
-              <input id="story-hero" class="form-control" type="text" value="egy kis piros tűzoltóautó és egy kiskutya" oninput="updateStoryBuilder()" />
-            </div>
-            <div>
-              <label class="field-label" for="story-lesson">3. Mese tanulsága</label>
-              <select id="story-lesson" class="form-control" onchange="updateStoryBuilder()">
-                <option value="a barátságról és segítségnyújtásról">Barátságról és segítségnyújtásról</option>
-                <option value="az esti fogmosásról és elalvásról">Esti fogmosásról és elalvásról</option>
-              </select>
-            </div>
-          </div>
-          <div class="prompt-preview">
-            <p id="story-generated-prompt" class="prompt-preview-text"></p>
-            <div class="action-row">
-              <button class="btn btn-primary" onclick="openInSimulator(document.getElementById('story-generated-prompt').innerText)">Mese megírása</button>
-              <button class="btn btn-secondary" onclick="openExternalChatGPT(document.getElementById('story-generated-prompt').innerText)">Megnyitás ChatGPT-ben</button>
-              <button class="btn" onclick="copyText(document.getElementById('story-generated-prompt').innerText)">Másolás</button>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="subsection-title">Szabadidős és utazási minták</h3>
-        <div id="leisure-templates-grid" class="grid-3"></div>
-      </section>
-
-      <!-- 7. GYAKORLÓ ÉS ÉLŐ AI SZOBA -->
-      <section id="sec-simulator" class="app-section hidden">
-        <div class="section-header-row">
-          <div>
-            <span class="section-eyebrow">07 · Gyakorló-szimulátor és élő AI</span>
-            <h2 style="margin-bottom:0.2rem;">Beszélgetés az OkosTárssal</h2>
-          </div>
-          <div class="action-row">
-            <button class="btn btn-compact btn-secondary" onclick="toggleSettingsDrawer()">Élő AI kulcs beállítása</button>
-            <button class="btn btn-compact" onclick="resetSimulatorWithWelcome()">Új beszélgetés</button>
-          </div>
-        </div>
-
-        <div class="builder-panel">
-          <div class="preset-row" aria-label="Gyors próbakérdések">
-            <button class="btn" onclick="sendSimulatorPreset('health_lelet')">EESZT lelet lefordítása</button>
-            <button class="btn" onclick="sendSimulatorPreset('kitchen_recipe')">Krumplis recept</button>
-            <button class="btn" onclick="sendSimulatorPreset('admin_complaint')">MVM számlareklamáció</button>
-            <button class="btn" onclick="sendSimulatorPreset('safety_sms')">Magyar Posta SMS ellenőrzése</button>
-            <button class="btn" onclick="sendSimulatorPreset('local_trip')">65+ kirándulás a városomból</button>
-          </div>
-
-          <div id="sim-chat-log" class="chat-log" aria-live="polite"></div>
-
-          <div class="action-row" style="margin-top:0.9rem;">
-            <button class="btn btn-compact btn-secondary" onclick="sendSimulatorFollowup('Kérlek, fogalmazd át még egyszerűbben, rövidebb mondatokkal!')">„Mondd még egyszerűbben!”</button>
-            <button class="btn btn-compact btn-secondary" onclick="sendSimulatorFollowup('Írj még 3 konkrét gyakorlati tanácsot ehhez magyarországi viszonyokra!')">„Adj még 3 hazai tanácsot!”</button>
-          </div>
-
-          <div style="margin-top:0.9rem;display:grid;gap:0.6rem;">
-            <label class="field-label" for="sim-user-input" style="margin-bottom:0;">Az Ön kérdése</label>
-            <textarea id="sim-user-input" class="form-control" rows="3" placeholder="Írja ide a kérdését magyarul, vagy válassza a Diktálás gombot..."></textarea>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
-              <button id="btn-sim-voice" class="btn btn-secondary" onclick="startSimulatedOrRealVoice()">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-                <span>Diktálás</span>
-              </button>
-              <button id="btn-sim-send" class="btn btn-primary" onclick="handleSimulatorSubmit()">
-                <span>Küldés</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="action-row" style="margin-top:0.85rem;padding-top:0.85rem;border-top:1px solid var(--border);">
-            <button class="btn btn-compact btn-secondary" onclick="openExternalChatGPT(document.getElementById('sim-user-input').value || lastUserQuestion)">Megnyitás valódi ChatGPT-ben</button>
-            <button class="btn btn-compact" onclick="openExternalGemini(document.getElementById('sim-user-input').value || lastUserQuestion)">Másolás és Google Gemini megnyitása</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. KÉSZÜLÉKRE SZABOTT ÚTMUTATÓ ÉS PUSKA -->
-      <section id="sec-realtools" class="app-section hidden">
-        <div class="section-header-row">
-          <div>
-            <span class="section-eyebrow">08 · Saját készülék útmutató és nyomtatható puska</span>
-            <h2 style="margin-bottom:0.2rem;">Hogyan használja a saját készülékén?</h2>
-          </div>
-          <button class="btn btn-primary no-print" onclick="window.print()">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>Oldal nyomtatása</span>
-          </button>
-        </div>
-
-        <div class="builder-panel">
-          <div class="action-row no-print" style="margin-bottom:1.25rem;">
-            <button id="dev-tab-android" class="btn btn-primary" onclick="selectDeviceGuide('android')">Android telefon / tablet</button>
-            <button id="dev-tab-iphone" class="btn" onclick="selectDeviceGuide('iphone')">iPhone / iPad</button>
-            <button id="dev-tab-windows" class="btn" onclick="selectDeviceGuide('windows')">Windows számítógép</button>
-          </div>
-
-          <div id="device-specific-guide"></div>
-        </div>
-      </section>
-
-    </main>
 
     <!-- Mobilos Alsó Hüvelykujj-Menü (Bottom Tab Bar) -->
     <nav id="mobile-bottom-nav" class="mobile-bottom-nav no-print" aria-label="Mobil alsó gyorsmenü">
@@ -527,7 +570,7 @@
         </button>
         <button id="mnav-topics" class="mnav-btn" onclick="toggleMobileChapterDrawer()">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          <span>Témák</span>
+          <span>Fejezetek</span>
         </button>
         <button id="mnav-simulator" class="mnav-btn" onclick="switchSection('simulator')">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -539,12 +582,6 @@
         </button>
       </div>
     </nav>
-
-    <footer class="site-footer no-print">
-      <div class="container">
-        OkosTárs 60+ · Magyarországi élethelyzetekre szabott, világos és biztonságos AI-útmutató
-      </div>
-    </footer>
 
   </div>
 
