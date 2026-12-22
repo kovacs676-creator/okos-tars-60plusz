@@ -509,11 +509,11 @@ function toggleMobilePreviewMode() {
   document.body.classList.toggle("mobile-preview-active");
   const isActive = document.body.classList.contains("mobile-preview-active");
   const lbl = document.getElementById("mobile-preview-label");
-  if (lbl) lbl.innerText = isActive ? "Asztali nézet" : "Mobil nézet";
+  if (lbl) lbl.innerText = isActive ? "Asztali" : "Mobil";
   showToast(
     isActive
-      ? "📱 Mobiltelefon nézet bekapcsolva (412px széles okostelefon-keret, alsó hüvelykujj-menüvel)!"
-      : "💻 Visszaváltottunk teljes képernyős nézetre."
+      ? "Mobil előnézet bekapcsolva. A felső sávval bármikor visszatérhet asztali nézetbe."
+      : "Visszaváltottunk teljes képernyős asztali nézetre."
   );
 }
 
