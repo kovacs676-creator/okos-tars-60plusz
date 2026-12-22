@@ -1104,7 +1104,7 @@ body.mobile-preview-active .action-row > .btn {
 </head>
 <body>
 
-  <div id="mobile-preview-exit-bar" class="mobile-preview-exit-bar no-print" role="region" aria-label="Mobil előnézet vezérlő">
+  <div id="mobile-preview-exit-bar" class="mobile-preview-exit-bar hidden no-print" role="region" aria-label="Mobil előnézet vezérlő">
     <span>Mobil előnézet (412 px)</span>
     <button class="btn btn-compact btn-primary" onclick="toggleMobilePreviewMode()">Vissza asztali nézetbe</button>
   </div>
@@ -2196,6 +2196,8 @@ function getLocalizedTemplates() {
 function toggleMobilePreviewMode() {
   document.body.classList.toggle("mobile-preview-active");
   const isActive = document.body.classList.contains("mobile-preview-active");
+  const exitBar = document.getElementById("mobile-preview-exit-bar");
+  if (exitBar) exitBar.classList.toggle("hidden", !isActive);
   const lbl = document.getElementById("mobile-preview-label");
   if (lbl) lbl.innerText = isActive ? "Asztali" : "Mobil";
   showToast(

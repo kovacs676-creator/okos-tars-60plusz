@@ -508,6 +508,8 @@ function getLocalizedTemplates() {
 function toggleMobilePreviewMode() {
   document.body.classList.toggle("mobile-preview-active");
   const isActive = document.body.classList.contains("mobile-preview-active");
+  const exitBar = document.getElementById("mobile-preview-exit-bar");
+  if (exitBar) exitBar.classList.toggle("hidden", !isActive);
   const lbl = document.getElementById("mobile-preview-label");
   if (lbl) lbl.innerText = isActive ? "Asztali" : "Mobil";
   showToast(
